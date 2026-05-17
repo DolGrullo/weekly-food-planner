@@ -4,61 +4,56 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Weekly Food Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --teal-dark:    #00695c;
-    --teal:         #00897b;
-    --teal-mid:     #26a69a;
-    --teal-light:   #80cbc4;
-    --teal-pale:    #e0f2f1;
-    --teal-xpale:   #f0faf9;
-    --accent:       #ff7043;
-    --text-dark:    #1a3c35;
-    --text-mid:     #4a7b72;
-    --white:        #ffffff;
-    --shadow:       0 4px 20px rgba(0,105,92,0.15);
-    --shadow-hover: 0 8px 30px rgba(0,105,92,0.25);
+    --tq-dark:    #007A6E;
+    --tq:         #40E0D0;
+    --tq-mid:     #5CE8DA;
+    --tq-light:   #8EEEE8;
+    --tq-pale:    #CCF7F4;
+    --tq-xpale:   #EDFBFA;
+    --text-dark:  #003D35;
+    --text-mid:   #2A6E65;
+    --white:      #ffffff;
+    --shadow:     0 4px 20px rgba(0,122,110,0.13);
+    --shadow-h:   0 8px 30px rgba(0,122,110,0.22);
   }
 
   body {
-    font-family: 'Segoe UI', system-ui, sans-serif;
-    background: linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 50%, #e0f7fa 100%);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background: linear-gradient(135deg, #CCF7F4 0%, #9AEAE4 50%, #D0FAFA 100%);
     min-height: 100vh;
     color: var(--text-dark);
   }
 
   /* ── Header ── */
   header {
-    background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 100%);
+    background: linear-gradient(135deg, var(--tq-dark) 0%, #00B8A9 60%, var(--tq) 100%);
     padding: 18px 32px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.18);
   }
   header h1 {
     color: var(--white);
     font-size: 1.6rem;
-    font-weight: 700;
-    letter-spacing: 0.5px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
     display: flex;
     align-items: center;
     gap: 10px;
   }
   header h1 span { font-size: 1.8rem; }
+  .header-hint { color: rgba(255,255,255,0.75); font-size: 0.82rem; font-weight: 500; }
 
-  /* ── Main Layout ── */
-  .app {
-    display: flex;
-    gap: 24px;
-    padding: 24px 28px;
-    max-width: 1400px;
-    margin: 0 auto;
-  }
-
-  /* ── Calendar Column ── */
+  /* ── App layout ── */
+  .app { display: flex; gap: 24px; padding: 24px 28px; max-width: 1400px; margin: 0 auto; }
   .calendar-wrap { flex: 1; min-width: 0; }
 
   /* ── Nav bar ── */
@@ -73,9 +68,9 @@
     box-shadow: var(--shadow);
   }
   .nav-btn {
-    background: var(--teal-pale);
+    background: var(--tq-pale);
     border: none;
-    color: var(--teal-dark);
+    color: var(--tq-dark);
     width: 36px;
     height: 36px;
     border-radius: 50%;
@@ -86,57 +81,47 @@
     justify-content: center;
     transition: background 0.2s, transform 0.15s;
     flex-shrink: 0;
+    font-family: inherit;
   }
-  .nav-btn:hover { background: var(--teal-light); transform: scale(1.1); }
+  .nav-btn:hover { background: var(--tq-light); transform: scale(1.1); }
 
-  .month-title-group {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex: 1;
-  }
+  .month-title-group { display: flex; align-items: center; gap: 8px; flex: 1; }
   .month-btn {
     background: none;
     border: 2px solid transparent;
     font-size: 1.4rem;
-    font-weight: 700;
-    color: var(--teal-dark);
+    font-weight: 800;
+    color: var(--tq-dark);
     cursor: pointer;
     padding: 4px 10px;
     border-radius: 10px;
     transition: border-color 0.2s, background 0.2s;
     line-height: 1;
+    font-family: inherit;
   }
-  .month-btn:hover { border-color: var(--teal-light); background: var(--teal-pale); }
-  .month-btn.active { border-color: var(--teal); background: var(--teal-pale); }
-
+  .month-btn:hover { border-color: var(--tq-light); background: var(--tq-pale); }
+  .month-btn.active { border-color: var(--tq); background: var(--tq-pale); }
   .year-btn {
     background: none;
     border: 2px solid transparent;
     font-size: 1rem;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--text-mid);
     cursor: pointer;
     padding: 4px 10px;
     border-radius: 10px;
     transition: border-color 0.2s, background 0.2s;
     line-height: 1;
+    font-family: inherit;
   }
-  .year-btn:hover { border-color: var(--teal-light); background: var(--teal-pale); }
-  .year-btn.active { border-color: var(--teal); background: var(--teal-pale); }
+  .year-btn:hover { border-color: var(--tq-light); background: var(--tq-pale); }
+  .year-btn.active { border-color: var(--tq); background: var(--tq-pale); }
+  .week-range-label { font-size: 1.2rem; font-weight: 800; color: var(--tq-dark); padding: 4px; }
 
-  .week-range-label {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--teal-dark);
-    padding: 4px 4px;
-  }
-
-  /* Today + view toggle */
   .today-btn {
-    background: var(--teal-pale);
+    background: var(--tq-pale);
     border: none;
-    color: var(--teal-dark);
+    color: var(--tq-dark);
     padding: 7px 14px;
     border-radius: 10px;
     font-size: 0.8rem;
@@ -144,12 +129,13 @@
     cursor: pointer;
     transition: background 0.2s, color 0.2s;
     white-space: nowrap;
+    font-family: inherit;
   }
-  .today-btn:hover { background: var(--teal-light); color: var(--white); }
+  .today-btn:hover { background: var(--tq); color: var(--white); }
 
   .view-toggle {
     display: flex;
-    background: var(--teal-pale);
+    background: var(--tq-pale);
     border-radius: 10px;
     padding: 3px;
     gap: 2px;
@@ -166,467 +152,367 @@
     cursor: pointer;
     transition: all 0.15s;
     white-space: nowrap;
+    font-family: inherit;
   }
-  .view-toggle-btn.active { background: var(--teal); color: var(--white); }
-  .view-toggle-btn:not(.active):hover { background: var(--teal-light); color: var(--white); }
+  .view-toggle-btn.active { background: var(--tq); color: var(--white); }
+  .view-toggle-btn:not(.active):hover { background: var(--tq-light); color: var(--white); }
 
-  /* ── Month / Year pickers ── */
-  .picker-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 200;
-    display: none;
-  }
+  /* ── Pickers ── */
+  .picker-overlay { position: fixed; inset: 0; z-index: 200; display: none; }
   .picker-overlay.open { display: block; }
   .picker-box {
     position: absolute;
     background: var(--white);
     border-radius: 16px;
-    box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.16);
     padding: 16px;
     z-index: 201;
     min-width: 280px;
   }
   .picker-box h3 {
-    color: var(--teal-dark);
-    font-size: 0.85rem;
+    color: var(--tq-dark);
+    font-size: 0.82rem;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
+    font-weight: 700;
     margin-bottom: 12px;
     padding-bottom: 8px;
-    border-bottom: 2px solid var(--teal-pale);
+    border-bottom: 2px solid var(--tq-pale);
   }
   .month-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  .month-pick-btn {
-    background: var(--teal-xpale);
+  .month-pick-btn, .year-pick-btn {
+    background: var(--tq-xpale);
     border: 2px solid transparent;
-    color: var(--teal-dark);
+    color: var(--tq-dark);
     border-radius: 10px;
     padding: 8px 4px;
     font-size: 0.82rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     transition: all 0.15s;
     text-align: center;
+    font-family: inherit;
   }
-  .month-pick-btn:hover { background: var(--teal-pale); border-color: var(--teal-light); }
-  .month-pick-btn.selected { background: var(--teal); color: var(--white); border-color: var(--teal); }
-
+  .month-pick-btn:hover, .year-pick-btn:hover { background: var(--tq-pale); border-color: var(--tq-light); }
+  .month-pick-btn.selected, .year-pick-btn.selected { background: var(--tq); color: var(--white); border-color: var(--tq); }
   .year-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; max-height: 200px; overflow-y: auto; }
-  .year-pick-btn {
-    background: var(--teal-xpale);
-    border: 2px solid transparent;
-    color: var(--teal-dark);
-    border-radius: 10px;
-    padding: 8px 4px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s;
-    text-align: center;
-  }
-  .year-pick-btn:hover { background: var(--teal-pale); border-color: var(--teal-light); }
-  .year-pick-btn.selected { background: var(--teal); color: var(--white); border-color: var(--teal); }
 
-  /* ── Calendar (shared shell) ── */
-  .calendar {
-    background: var(--white);
-    border-radius: 20px;
-    box-shadow: var(--shadow);
-    overflow: hidden;
-  }
+  /* ── Calendar shell ── */
+  .calendar { background: var(--white); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
 
   /* ── Month view ── */
   .cal-month-header {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-mid) 100%);
+    background: linear-gradient(135deg, var(--tq-dark) 0%, #00B8A9 100%);
   }
   .cal-month-header div {
     text-align: center;
     padding: 12px 4px;
     color: var(--white);
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
   }
   .cal-body {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    border-left: 1px solid var(--teal-pale);
-    border-top: 1px solid var(--teal-pale);
+    border-left: 1px solid var(--tq-pale);
+    border-top: 1px solid var(--tq-pale);
   }
   .cal-cell {
     min-height: 118px;
-    border-right: 1px solid var(--teal-pale);
-    border-bottom: 1px solid var(--teal-pale);
+    border-right: 1px solid var(--tq-pale);
+    border-bottom: 1px solid var(--tq-pale);
     padding: 7px;
     position: relative;
     transition: background 0.2s;
     cursor: pointer;
   }
-  .cal-cell.other-month { background: #f8fbfb; opacity: 0.55; }
-  .cal-cell.today { background: linear-gradient(135deg, #e0f7f4 0%, #edfaf8 100%); }
-  .cal-cell.today .day-num { background: var(--teal); color: var(--white); }
-  .cal-cell.drop-over { background: var(--teal-pale) !important; outline: 2px dashed var(--teal); }
-  .cal-cell:not(.other-month):hover { background: var(--teal-xpale); }
+  .cal-cell.other-month { background: #f8fffe; opacity: 0.5; }
+  .cal-cell.today { background: linear-gradient(135deg, #DFFAF8 0%, #EDFBFA 100%); }
+  .cal-cell.today .day-num { background: var(--tq); color: var(--white); }
+  .cal-cell.drop-over { background: var(--tq-pale) !important; outline: 2px dashed var(--tq); }
+  .cal-cell:not(.other-month):hover { background: var(--tq-xpale); }
   .day-num {
-    width: 24px;
-    height: 24px;
+    width: 24px; height: 24px;
     border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.78rem;
-    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.78rem; font-weight: 700;
     color: var(--text-mid);
     margin-bottom: 3px;
-    transition: background 0.2s;
   }
-
-  /* Month chips */
   .placed-foods { display: flex; flex-direction: column; gap: 3px; margin-top: 2px; }
   .placed-chip {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-mid) 100%);
+    display: flex; align-items: center; gap: 4px;
+    background: linear-gradient(135deg, var(--tq-dark) 0%, #00B8A9 100%);
     color: var(--white);
-    border-radius: 7px;
-    padding: 3px 6px;
-    font-size: 0.7rem;
-    font-weight: 600;
+    border-radius: 7px; padding: 3px 6px;
+    font-size: 0.7rem; font-weight: 700;
     cursor: pointer;
     transition: transform 0.15s, box-shadow 0.15s;
     overflow: hidden;
   }
-  .placed-chip:hover { transform: scale(1.03); box-shadow: 0 3px 10px rgba(0,105,92,0.3); }
+  .placed-chip:hover { transform: scale(1.03); box-shadow: 0 3px 10px rgba(0,122,110,0.3); }
   .placed-chip .chip-emoji { font-size: 0.85rem; flex-shrink: 0; }
   .placed-chip .chip-name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .placed-chip .chip-remove {
-    opacity: 0;
-    font-size: 0.7rem;
-    transition: opacity 0.15s;
-    flex-shrink: 0;
-    background: rgba(255,255,255,0.25);
-    border-radius: 4px;
-    width: 13px;
-    height: 13px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    opacity: 0; font-size: 0.7rem; transition: opacity 0.15s; flex-shrink: 0;
+    background: rgba(255,255,255,0.25); border-radius: 4px;
+    width: 13px; height: 13px; display: flex; align-items: center; justify-content: center;
   }
   .placed-chip:hover .chip-remove { opacity: 1; }
 
   /* ── Week view ── */
   .week-cols {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    border-left: 1px solid var(--teal-pale);
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    border-left: 1px solid var(--tq-pale);
     min-height: 520px;
   }
-  .week-col {
-    border-right: 1px solid var(--teal-pale);
-    display: flex;
-    flex-direction: column;
-    transition: background 0.2s;
-  }
-  .week-col.today-col { background: linear-gradient(180deg, #eaf9f7 0%, #f5fdfb 100%); }
-  .week-col.drop-over { background: var(--teal-pale) !important; outline: 2px dashed var(--teal); outline-offset: -2px; }
-
+  .week-col { border-right: 1px solid var(--tq-pale); display: flex; flex-direction: column; transition: background 0.2s; }
+  .week-col.today-col { background: linear-gradient(180deg, #E8FAF8 0%, #F5FDFC 100%); }
+  .week-col.drop-over { background: var(--tq-pale) !important; outline: 2px dashed var(--tq); outline-offset: -2px; }
   .week-day-header {
-    padding: 14px 8px 12px;
-    text-align: center;
-    border-bottom: 2px solid var(--teal-pale);
-    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-mid) 100%);
+    padding: 14px 8px 12px; text-align: center; border-bottom: 2px solid var(--tq-pale);
+    background: linear-gradient(135deg, var(--tq-dark) 0%, #00B8A9 100%);
   }
-  .week-col.today-col .week-day-header {
-    background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 100%);
-  }
-  .week-day-name {
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: rgba(255,255,255,0.8);
-    margin-bottom: 7px;
-  }
+  .week-col.today-col .week-day-header { background: linear-gradient(135deg, #005A51 0%, var(--tq-dark) 100%); }
+  .week-day-name { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(255,255,255,0.8); margin-bottom: 7px; }
   .week-day-num {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto;
-    font-size: 1.2rem;
-    font-weight: 800;
-    color: var(--white);
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto; font-size: 1.2rem; font-weight: 800; color: var(--white);
     background: rgba(255,255,255,0.15);
-    transition: background 0.2s;
   }
-  .week-col.today-col .week-day-num {
-    background: var(--white);
-    color: var(--teal-dark);
-  }
-  .week-day-month {
-    font-size: 0.65rem;
-    color: rgba(255,255,255,0.65);
-    margin-top: 5px;
-    letter-spacing: 0.5px;
-  }
-
-  .week-meals {
-    flex: 1;
-    padding: 10px 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
+  .week-col.today-col .week-day-num { background: var(--white); color: var(--tq-dark); }
+  .week-day-month { font-size: 0.63rem; color: rgba(255,255,255,0.6); margin-top: 5px; letter-spacing: 0.5px; font-weight: 500; }
+  .week-meals { flex: 1; padding: 10px 8px; display: flex; flex-direction: column; gap: 10px; }
   .week-drop-hint {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--teal-light);
-    font-size: 0.72rem;
-    font-style: italic;
-    min-height: 50px;
-    text-align: center;
-    padding: 8px;
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    color: var(--tq-light); font-size: 0.72rem; font-style: italic;
+    min-height: 50px; text-align: center; padding: 8px;
   }
-
-  /* Week meal card (larger, with image) */
   .week-meal-card {
-    background: var(--white);
-    border: 1.5px solid var(--teal-pale);
-    border-radius: 13px;
-    overflow: hidden;
-    cursor: pointer;
-    transition: all 0.2s;
-    box-shadow: 0 2px 8px rgba(0,105,92,0.07);
-    position: relative;
+    background: var(--white); border: 1.5px solid var(--tq-pale);
+    border-radius: 13px; overflow: hidden; cursor: pointer;
+    transition: all 0.2s; box-shadow: 0 2px 8px rgba(0,122,110,0.07);
   }
-  .week-meal-card:hover {
-    border-color: var(--teal);
-    box-shadow: var(--shadow-hover);
-    transform: translateY(-2px);
-  }
+  .week-meal-card:hover { border-color: var(--tq); box-shadow: var(--shadow-h); transform: translateY(-2px); }
   .week-meal-thumb {
-    width: 100%;
-    height: 80px;
-    background: var(--teal-pale);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2.2rem;
-    overflow: hidden;
-    position: relative;
+    width: 100%; height: 80px;
+    background: var(--tq-pale);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.2rem; overflow: hidden;
   }
-  .week-meal-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .week-meal-info {
-    padding: 7px 9px 8px;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .week-meal-name {
-    flex: 1;
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--teal-dark);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .week-meal-tag {
-    font-size: 0.62rem;
-    background: var(--teal-pale);
-    color: var(--teal-dark);
-    border-radius: 5px;
-    padding: 1px 5px;
-    font-weight: 600;
-    white-space: nowrap;
-  }
+  .week-meal-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .week-meal-info { padding: 7px 9px 8px; display: flex; align-items: center; gap: 5px; }
+  .week-meal-name { flex: 1; font-size: 0.75rem; font-weight: 700; color: var(--tq-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .week-meal-tag { font-size: 0.62rem; background: var(--tq-pale); color: var(--tq-dark); border-radius: 5px; padding: 1px 5px; font-weight: 700; white-space: nowrap; }
   .week-meal-remove {
-    opacity: 0;
-    background: none;
-    border: none;
-    color: var(--text-mid);
-    font-size: 0.8rem;
-    cursor: pointer;
-    width: 18px;
-    height: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 4px;
-    transition: opacity 0.15s, background 0.15s;
-    flex-shrink: 0;
+    opacity: 0; background: none; border: none; color: var(--text-mid); font-size: 0.8rem;
+    cursor: pointer; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center;
+    border-radius: 4px; transition: opacity 0.15s, background 0.15s; flex-shrink: 0;
   }
   .week-meal-card:hover .week-meal-remove { opacity: 1; }
-  .week-meal-remove:hover { background: var(--teal-pale); }
+  .week-meal-remove:hover { background: var(--tq-pale); }
 
   /* ── Sidebar ── */
-  .sidebar { width: 256px; flex-shrink: 0; }
-  .sidebar-title {
-    background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 100%);
-    color: var(--white);
+  .sidebar { width: 264px; flex-shrink: 0; display: flex; flex-direction: column; }
+
+  .sidebar-tabs {
+    display: flex;
+    background: linear-gradient(135deg, var(--tq-dark) 0%, #00B8A9 100%);
     border-radius: 16px 16px 0 0;
-    padding: 14px 18px;
-    font-size: 0.95rem;
+    padding: 6px 6px 0;
+    gap: 4px;
+  }
+  .sidebar-tab {
+    flex: 1;
+    background: rgba(255,255,255,0.12);
+    border: none;
+    color: rgba(255,255,255,0.75);
+    border-radius: 10px 10px 0 0;
+    padding: 10px 8px;
+    font-size: 0.8rem;
     font-weight: 700;
-    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: all 0.18s;
+    font-family: inherit;
+    letter-spacing: 0.2px;
     display: flex;
     align-items: center;
-    gap: 8px;
-  }
-  .sidebar-search {
-    background: var(--white);
-    padding: 10px 14px;
-    border-bottom: 1px solid var(--teal-pale);
-  }
-  .sidebar-search input {
-    width: 100%;
-    border: 2px solid var(--teal-pale);
-    border-radius: 10px;
-    padding: 7px 12px;
-    font-size: 0.83rem;
-    color: var(--text-dark);
-    outline: none;
-    transition: border-color 0.2s;
-  }
-  .sidebar-search input:focus { border-color: var(--teal); }
-  .sidebar-search input::placeholder { color: var(--teal-light); }
-  .filter-tags {
-    background: var(--white);
-    padding: 8px 14px;
-    display: flex;
-    flex-wrap: wrap;
+    justify-content: center;
     gap: 5px;
-    border-bottom: 1px solid var(--teal-pale);
   }
-  .filter-tag {
-    background: var(--teal-pale);
-    color: var(--teal-dark);
-    border: none;
-    border-radius: 20px;
-    padding: 4px 10px;
-    font-size: 0.72rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .filter-tag:hover, .filter-tag.active { background: var(--teal); color: var(--white); }
-  .food-list {
+  .sidebar-tab.active {
     background: var(--white);
-    border-radius: 0 0 16px 16px;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    max-height: calc(100vh - 260px);
-    overflow-y: auto;
+    color: var(--tq-dark);
+  }
+  .sidebar-tab:not(.active):hover { background: rgba(255,255,255,0.22); color: var(--white); }
+
+  /* Library panel */
+  .panel { display: none; flex-direction: column; }
+  .panel.active { display: flex; }
+
+  .sidebar-search { background: var(--white); padding: 10px 14px; border-bottom: 1px solid var(--tq-pale); }
+  .sidebar-search input {
+    width: 100%; border: 2px solid var(--tq-pale); border-radius: 10px;
+    padding: 7px 12px; font-size: 0.83rem; color: var(--text-dark); outline: none;
+    transition: border-color 0.2s; font-family: inherit;
+  }
+  .sidebar-search input:focus { border-color: var(--tq); }
+  .sidebar-search input::placeholder { color: var(--tq-light); }
+
+  .filter-tags { background: var(--white); padding: 8px 14px; display: flex; flex-wrap: wrap; gap: 5px; border-bottom: 1px solid var(--tq-pale); }
+  .filter-tag {
+    background: var(--tq-pale); color: var(--tq-dark); border: none;
+    border-radius: 20px; padding: 4px 10px; font-size: 0.72rem; font-weight: 700;
+    cursor: pointer; transition: all 0.15s; font-family: inherit;
+  }
+  .filter-tag:hover, .filter-tag.active { background: var(--tq); color: var(--white); }
+
+  .food-list {
+    background: var(--white); border-radius: 0 0 16px 16px;
+    padding: 10px; display: flex; flex-direction: column; gap: 8px;
+    max-height: calc(100vh - 280px); overflow-y: auto;
     box-shadow: var(--shadow);
   }
   .food-list::-webkit-scrollbar { width: 4px; }
-  .food-list::-webkit-scrollbar-track { background: var(--teal-pale); border-radius: 4px; }
-  .food-list::-webkit-scrollbar-thumb { background: var(--teal-light); border-radius: 4px; }
+  .food-list::-webkit-scrollbar-track { background: var(--tq-pale); border-radius: 4px; }
+  .food-list::-webkit-scrollbar-thumb { background: var(--tq-light); border-radius: 4px; }
 
-  /* Food card */
   .food-card {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--teal-xpale);
-    border: 2px solid var(--teal-pale);
-    border-radius: 12px;
-    padding: 9px 11px;
-    cursor: grab;
-    transition: all 0.2s;
-    user-select: none;
+    display: flex; align-items: center; gap: 10px;
+    background: var(--tq-xpale); border: 2px solid var(--tq-pale);
+    border-radius: 12px; padding: 9px 11px;
+    cursor: pointer;
+    transition: all 0.2s; user-select: none;
   }
-  .food-card:hover {
-    border-color: var(--teal);
-    background: var(--teal-pale);
-    box-shadow: var(--shadow-hover);
-    transform: translateY(-1px);
-  }
+  .food-card:hover { border-color: var(--tq); background: var(--tq-pale); box-shadow: var(--shadow-h); transform: translateY(-1px); }
   .food-card.dragging { opacity: 0.5; cursor: grabbing; transform: scale(0.96); }
   .food-card-img {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    flex-shrink: 0;
-    background: var(--teal-pale);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
-    overflow: hidden;
+    width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+    background: var(--tq-pale); display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; overflow: hidden;
   }
   .food-card-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
   .food-card-info { flex: 1; min-width: 0; }
-  .food-card-name {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--teal-dark);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  .food-card-name { font-size: 0.82rem; font-weight: 700; color: var(--tq-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .food-card-tag { font-size: 0.68rem; background: var(--tq-light); color: var(--white); border-radius: 6px; padding: 1px 6px; display: inline-block; margin-top: 3px; font-weight: 700; }
+  .food-card-drag { font-size: 0.8rem; color: var(--tq-light); flex-shrink: 0; cursor: grab; padding: 4px; border-radius: 6px; transition: color 0.15s; }
+  .food-card-drag:hover { color: var(--tq); }
+  .food-list-empty { text-align: center; color: var(--tq-light); font-size: 0.82rem; padding: 24px 0; }
+
+  /* ── Add Recipe panel ── */
+  .add-recipe-panel {
+    background: var(--white);
+    border-radius: 0 0 16px 16px;
+    padding: 16px 14px 18px;
+    box-shadow: var(--shadow);
+    max-height: calc(100vh - 220px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
-  .food-card-tag {
-    font-size: 0.68rem;
-    background: var(--teal-light);
+  .add-recipe-panel::-webkit-scrollbar { width: 4px; }
+  .add-recipe-panel::-webkit-scrollbar-track { background: var(--tq-pale); border-radius: 4px; }
+  .add-recipe-panel::-webkit-scrollbar-thumb { background: var(--tq-light); border-radius: 4px; }
+
+  .form-row { display: flex; gap: 8px; }
+  .form-group { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+  .form-group label { font-size: 0.72rem; font-weight: 700; color: var(--tq-dark); text-transform: uppercase; letter-spacing: 0.8px; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    border: 2px solid var(--tq-pale);
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-size: 0.82rem;
+    color: var(--text-dark);
+    outline: none;
+    font-family: inherit;
+    transition: border-color 0.2s;
+    background: var(--tq-xpale);
+    width: 100%;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--tq); background: var(--white); }
+  .form-group textarea { resize: vertical; min-height: 56px; }
+
+  .dyn-list { display: flex; flex-direction: column; gap: 5px; }
+  .dyn-item { display: flex; gap: 6px; align-items: center; }
+  .dyn-item input {
+    flex: 1; border: 2px solid var(--tq-pale); border-radius: 8px;
+    padding: 6px 9px; font-size: 0.8rem; font-family: inherit; outline: none;
+    color: var(--text-dark); background: var(--tq-xpale); transition: border-color 0.2s;
+  }
+  .dyn-item input:focus { border-color: var(--tq); background: var(--white); }
+  .dyn-remove {
+    background: none; border: 2px solid var(--tq-pale); color: var(--tq-light);
+    border-radius: 7px; width: 28px; height: 28px; cursor: pointer;
+    font-size: 0.9rem; display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s; flex-shrink: 0; font-family: inherit;
+  }
+  .dyn-remove:hover { background: var(--tq-pale); border-color: var(--tq); color: var(--tq-dark); }
+  .add-item-btn {
+    background: none; border: 2px dashed var(--tq-light); color: var(--tq);
+    border-radius: 8px; padding: 5px 10px; font-size: 0.75rem; font-weight: 700;
+    cursor: pointer; transition: all 0.15s; font-family: inherit; margin-top: 2px;
+    text-align: left;
+  }
+  .add-item-btn:hover { border-color: var(--tq); background: var(--tq-pale); }
+
+  .form-section-title {
+    font-size: 0.72rem; font-weight: 700; color: var(--tq-dark);
+    text-transform: uppercase; letter-spacing: 0.8px;
+    padding-bottom: 6px; border-bottom: 2px solid var(--tq-pale);
+    margin-top: 2px;
+  }
+  .emoji-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .emoji-opt {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: var(--tq-xpale); border: 2px solid transparent;
+    cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .emoji-opt:hover { border-color: var(--tq-light); background: var(--tq-pale); }
+  .emoji-opt.selected { border-color: var(--tq); background: var(--tq-pale); }
+
+  .submit-recipe-btn {
+    background: linear-gradient(135deg, var(--tq-dark) 0%, #00B8A9 100%);
     color: var(--white);
-    border-radius: 6px;
-    padding: 1px 6px;
-    display: inline-block;
-    margin-top: 3px;
+    border: none; border-radius: 12px;
+    padding: 12px;
+    font-size: 0.88rem; font-weight: 800;
+    cursor: pointer; transition: all 0.2s; font-family: inherit;
+    letter-spacing: 0.2px;
+    margin-top: 4px;
   }
-  .food-card-click {
-    font-size: 0.75rem;
-    cursor: pointer;
-    padding: 4px;
-    border-radius: 6px;
-    transition: background 0.15s;
-    flex-shrink: 0;
-  }
-  .food-card-click:hover { background: var(--teal-pale); }
-  .food-list-empty {
-    text-align: center;
-    color: var(--teal-mid);
-    font-size: 0.82rem;
-    padding: 24px 0;
+  .submit-recipe-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-h); }
+  .submit-recipe-btn:active { transform: translateY(0); }
+
+  .recipe-success {
+    background: var(--tq-pale); color: var(--tq-dark);
+    border-radius: 10px; padding: 10px 14px;
+    font-size: 0.82rem; font-weight: 700;
+    text-align: center; display: none;
   }
 
   /* ── Modal ── */
   .modal-bg {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.5);
-    backdrop-filter: blur(4px);
-    z-index: 1000;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.48);
+    backdrop-filter: blur(5px);
+    z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px;
   }
   .modal-bg.open { display: flex; }
   .modal {
-    background: var(--white);
-    border-radius: 24px;
-    width: 100%;
-    max-width: 560px;
-    max-height: 90vh;
-    overflow-y: auto;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    background: var(--white); border-radius: 24px;
+    width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.22);
     animation: slideUp 0.25s ease;
   }
   @keyframes slideUp {
@@ -635,127 +521,72 @@
   }
   .modal-img-wrap { position: relative; }
   .modal-img {
-    width: 100%;
-    height: 240px;
-    border-radius: 24px 24px 0 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 5rem;
-    overflow: hidden;
+    width: 100%; height: 240px; border-radius: 24px 24px 0 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; overflow: hidden;
   }
   .modal-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .modal-img-fallback {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
     font-size: 5rem;
-    background: linear-gradient(135deg, var(--teal-light) 0%, var(--teal-pale) 100%);
+    background: linear-gradient(135deg, var(--tq-light) 0%, var(--tq-pale) 100%);
   }
   .modal-close {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    background: rgba(255,255,255,0.9);
-    border: none;
-    border-radius: 50%;
-    width: 36px;
-    height: 36px;
-    font-size: 1.2rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-    transition: background 0.15s, transform 0.15s;
-    z-index: 10;
+    position: absolute; top: 14px; right: 14px;
+    background: rgba(255,255,255,0.92); border: none; border-radius: 50%;
+    width: 36px; height: 36px; font-size: 1.2rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12); transition: background 0.15s, transform 0.15s; z-index: 10;
+    font-family: inherit;
   }
   .modal-close:hover { background: var(--white); transform: scale(1.1); }
   .modal-body { padding: 24px 28px 28px; }
   .modal-tag {
-    display: inline-block;
-    background: var(--teal);
-    color: var(--white);
-    border-radius: 20px;
-    padding: 4px 14px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 10px;
+    display: inline-block; background: var(--tq); color: var(--white);
+    border-radius: 20px; padding: 4px 14px; font-size: 0.75rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px;
   }
-  .modal-title { font-size: 1.6rem; font-weight: 800; color: var(--teal-dark); margin-bottom: 6px; }
-  .modal-meta { display: flex; gap: 16px; margin-bottom: 18px; color: var(--text-mid); font-size: 0.82rem; }
+  .modal-title { font-size: 1.6rem; font-weight: 800; color: var(--tq-dark); margin-bottom: 6px; }
+  .modal-meta { display: flex; gap: 16px; margin-bottom: 18px; color: var(--text-mid); font-size: 0.82rem; font-weight: 500; }
   .modal-meta span { display: flex; align-items: center; gap: 4px; }
   .modal-section { margin-bottom: 18px; }
   .modal-section h3 {
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--teal-dark);
-    margin-bottom: 10px;
-    padding-bottom: 6px;
-    border-bottom: 2px solid var(--teal-pale);
+    font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 700;
+    color: var(--tq-dark); margin-bottom: 10px; padding-bottom: 6px;
+    border-bottom: 2px solid var(--tq-pale);
   }
   .ingredients { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
   .ingredient { display: flex; align-items: center; gap: 6px; font-size: 0.83rem; color: var(--text-dark); }
-  .ingredient::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+  .ingredient::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--tq); flex-shrink: 0; }
   .steps { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-  .steps li { display: flex; gap: 12px; font-size: 0.83rem; color: var(--text-dark); line-height: 1.5; }
+  .steps li { display: flex; gap: 12px; font-size: 0.83rem; color: var(--text-dark); line-height: 1.55; }
   .step-num {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: var(--teal);
-    color: var(--white);
-    font-size: 0.75rem;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    margin-top: 1px;
+    width: 24px; height: 24px; border-radius: 50%; background: var(--tq);
+    color: var(--white); font-size: 0.75rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
   }
 
   /* Drag ghost */
   .drag-ghost {
-    position: fixed;
-    pointer-events: none;
-    z-index: 9999;
-    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-mid) 100%);
-    color: var(--white);
-    border-radius: 12px;
-    padding: 8px 14px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    box-shadow: 0 8px 24px rgba(0,105,92,0.4);
-    display: none;
-    align-items: center;
-    gap: 8px;
+    position: fixed; pointer-events: none; z-index: 9999;
+    background: linear-gradient(135deg, var(--tq-dark) 0%, #00B8A9 100%);
+    color: var(--white); border-radius: 12px; padding: 8px 14px;
+    font-size: 0.85rem; font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0,122,110,0.4);
+    display: none; align-items: center; gap: 8px;
     transform: translate(-50%, -50%);
   }
-
-  .scroll-hint {
-    text-align: center;
-    color: var(--teal-mid);
-    font-size: 0.72rem;
-    padding: 6px;
-    background: var(--teal-xpale);
-    border-radius: 0 0 16px 16px;
-  }
+  .scroll-hint { text-align: center; color: var(--text-mid); font-size: 0.72rem; padding: 6px; background: var(--tq-xpale); border-radius: 0 0 16px 16px; font-weight: 500; }
 </style>
 </head>
 <body>
 
 <header>
   <h1><span>🥗</span> Weekly Food Planner</h1>
-  <div style="color:rgba(255,255,255,0.7); font-size:0.82rem;">Drag meals onto days · Click to view recipe</div>
+  <div class="header-hint">Click a meal to view recipe · Drag to schedule</div>
 </header>
 
 <div class="app">
-
   <!-- Calendar -->
   <div class="calendar-wrap">
     <div class="month-nav">
@@ -773,13 +604,82 @@
 
   <!-- Sidebar -->
   <div class="sidebar">
-    <div class="sidebar-title">🍽️ Food Library</div>
-    <div class="sidebar-search">
-      <input type="text" id="searchInput" placeholder="Search meals…">
+    <div class="sidebar-tabs">
+      <button class="sidebar-tab active" id="tabLibrary">🍽️ Library</button>
+      <button class="sidebar-tab" id="tabAdd">＋ Add Recipe</button>
     </div>
-    <div class="filter-tags" id="filterTags"></div>
-    <div class="food-list" id="foodList"></div>
-    <div class="scroll-hint">Drag a meal onto any day ↑</div>
+
+    <!-- Library panel -->
+    <div class="panel active" id="panelLibrary">
+      <div class="sidebar-search">
+        <input type="text" id="searchInput" placeholder="Search meals…">
+      </div>
+      <div class="filter-tags" id="filterTags"></div>
+      <div class="food-list" id="foodList"></div>
+      <div class="scroll-hint">Click to view · Drag to schedule</div>
+    </div>
+
+    <!-- Add Recipe panel -->
+    <div class="panel" id="panelAdd">
+      <div class="add-recipe-panel" id="addRecipeForm">
+
+        <div class="form-row">
+          <div class="form-group" style="flex:2">
+            <label>Recipe Name</label>
+            <input type="text" id="rName" placeholder="e.g. Mango Smoothie Bowl">
+          </div>
+          <div class="form-group" style="flex:1">
+            <label>Category</label>
+            <select id="rTag">
+              <option>Breakfast</option>
+              <option>Lunch</option>
+              <option selected>Dinner</option>
+              <option>Snack</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <div class="form-section-title" style="margin-bottom:8px">Pick an Emoji</div>
+          <div class="emoji-row" id="emojiRow"></div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Cook Time</label>
+            <input type="text" id="rTime" placeholder="30 min">
+          </div>
+          <div class="form-group">
+            <label>Servings</label>
+            <input type="number" id="rServings" min="1" value="2">
+          </div>
+          <div class="form-group">
+            <label>Calories</label>
+            <input type="number" id="rCalories" min="0" placeholder="400">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Photo URL <span style="font-weight:500;text-transform:none;letter-spacing:0">(optional)</span></label>
+          <input type="text" id="rImg" placeholder="https://…">
+        </div>
+
+        <div>
+          <div class="form-section-title" style="margin-bottom:8px">Ingredients</div>
+          <div class="dyn-list" id="ingredientList"></div>
+          <button class="add-item-btn" id="addIngredient">＋ Add ingredient</button>
+        </div>
+
+        <div>
+          <div class="form-section-title" style="margin-bottom:8px">Steps</div>
+          <div class="dyn-list" id="stepList"></div>
+          <button class="add-item-btn" id="addStep">＋ Add step</button>
+        </div>
+
+        <div class="recipe-success" id="recipeSuccess">✅ Recipe added to your library!</div>
+        <button class="submit-recipe-btn" id="submitRecipe">Save Recipe</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -799,7 +699,7 @@
   </div>
 </div>
 
-<!-- Food detail modal -->
+<!-- Modal -->
 <div class="modal-bg" id="modalBg">
   <div class="modal">
     <div class="modal-img-wrap">
@@ -813,8 +713,8 @@
 <div class="drag-ghost" id="dragGhost"></div>
 
 <script>
-/* ── Data ── */
-const FOODS = [
+/* ── Food Data ── */
+let FOODS = [
   {
     id: 1, name: "Pasta Carbonara", emoji: "🍝", tag: "Dinner",
     time: "25 min", servings: 2, calories: 520,
@@ -971,124 +871,84 @@ const FOODS = [
   }
 ];
 
+let nextId = 100;
+
 /* ── State ── */
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const DAYS   = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const today  = new Date(); today.setHours(0,0,0,0);
 
-const today = new Date();
-today.setHours(0,0,0,0);
-
-let currentDate = new Date(today); // anchor date
-let viewMode = "month";            // "month" | "week"
-let placedFoods = {};              // { "YYYY-MM-DD": [foodId, ...] }
-let dragFoodId = null;
+let currentDate = new Date(today);
+let viewMode    = "month";
+let placedFoods = {};
+let dragFoodId  = null;
 
 function formatDate(d) {
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
-
 function getWeekStart(d) {
-  const date = new Date(d);
-  date.setHours(0,0,0,0);
-  date.setDate(date.getDate() - date.getDay());
-  return date;
+  const date = new Date(d); date.setHours(0,0,0,0);
+  date.setDate(date.getDate() - date.getDay()); return date;
 }
 
 /* ── Master render ── */
-function render() {
-  updateNavTitle();
-  if (viewMode === "month") renderMonth();
-  else renderWeek();
-}
+function render() { updateNavTitle(); viewMode === "month" ? renderMonth() : renderWeek(); }
 
 /* ── Nav title ── */
 function updateNavTitle() {
   const tg = document.getElementById("titleGroup");
   tg.innerHTML = "";
-
   if (viewMode === "month") {
-    const mb = document.createElement("button");
-    mb.className = "month-btn";
-    mb.id = "monthBtn";
-    mb.textContent = MONTHS[currentDate.getMonth()];
-    mb.addEventListener("click", openMonthPicker);
-    tg.appendChild(mb);
-
-    const yb = document.createElement("button");
-    yb.className = "year-btn";
-    yb.id = "yearBtn";
-    yb.textContent = currentDate.getFullYear();
-    yb.addEventListener("click", openYearPicker);
-    tg.appendChild(yb);
+    const mb = document.createElement("button"); mb.className = "month-btn"; mb.id = "monthBtn";
+    mb.textContent = MONTHS[currentDate.getMonth()]; mb.addEventListener("click", openMonthPicker); tg.appendChild(mb);
+    const yb = document.createElement("button"); yb.className = "year-btn"; yb.id = "yearBtn";
+    yb.textContent = currentDate.getFullYear(); yb.addEventListener("click", openYearPicker); tg.appendChild(yb);
   } else {
-    const ws = getWeekStart(currentDate);
-    const we = new Date(ws); we.setDate(ws.getDate() + 6);
+    const ws = getWeekStart(currentDate), we = new Date(ws); we.setDate(ws.getDate() + 6);
     let label;
-    if (ws.getMonth() === we.getMonth()) {
+    if (ws.getMonth() === we.getMonth())
       label = `${MONTHS[ws.getMonth()]} ${ws.getDate()}–${we.getDate()}, ${ws.getFullYear()}`;
-    } else if (ws.getFullYear() === we.getFullYear()) {
+    else if (ws.getFullYear() === we.getFullYear())
       label = `${MONTHS[ws.getMonth()].slice(0,3)} ${ws.getDate()} – ${MONTHS[we.getMonth()].slice(0,3)} ${we.getDate()}, ${ws.getFullYear()}`;
-    } else {
+    else
       label = `${MONTHS[ws.getMonth()].slice(0,3)} ${ws.getDate()}, ${ws.getFullYear()} – ${MONTHS[we.getMonth()].slice(0,3)} ${we.getDate()}, ${we.getFullYear()}`;
-    }
-    const lbl = document.createElement("span");
-    lbl.className = "week-range-label";
-    lbl.textContent = label;
-    tg.appendChild(lbl);
+    const lbl = document.createElement("span"); lbl.className = "week-range-label"; lbl.textContent = label; tg.appendChild(lbl);
   }
 }
 
 /* ── Month view ── */
 function renderMonth() {
-  const shell = document.getElementById("calendarShell");
-  shell.innerHTML = "";
-
-  // Header row
-  const hdr = document.createElement("div");
-  hdr.className = "cal-month-header";
+  const shell = document.getElementById("calendarShell"); shell.innerHTML = "";
+  const hdr = document.createElement("div"); hdr.className = "cal-month-header";
   DAYS.forEach(d => { const el = document.createElement("div"); el.textContent = d; hdr.appendChild(el); });
   shell.appendChild(hdr);
 
-  // Body
-  const body = document.createElement("div");
-  body.className = "cal-body";
-
-  const year = currentDate.getFullYear();
-  const month = currentDate.getMonth();
+  const body = document.createElement("div"); body.className = "cal-body";
+  const year = currentDate.getFullYear(), month = currentDate.getMonth();
   const firstDay = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const daysInPrev = new Date(year, month, 0).getDate();
-  const totalCells = Math.ceil((firstDay + daysInMonth) / 7) * 7;
+  const daysInPrev  = new Date(year, month, 0).getDate();
+  const totalCells  = Math.ceil((firstDay + daysInMonth) / 7) * 7;
 
   for (let i = 0; i < totalCells; i++) {
     let cellDate, isOther = false;
-    if (i < firstDay) {
-      cellDate = new Date(year, month - 1, daysInPrev - firstDay + i + 1);
-      isOther = true;
-    } else if (i >= firstDay + daysInMonth) {
-      cellDate = new Date(year, month + 1, i - firstDay - daysInMonth + 1);
-      isOther = true;
-    } else {
-      cellDate = new Date(year, month, i - firstDay + 1);
-    }
+    if (i < firstDay) { cellDate = new Date(year, month-1, daysInPrev - firstDay + i + 1); isOther = true; }
+    else if (i >= firstDay + daysInMonth) { cellDate = new Date(year, month+1, i - firstDay - daysInMonth + 1); isOther = true; }
+    else cellDate = new Date(year, month, i - firstDay + 1);
     cellDate.setHours(0,0,0,0);
 
-    const cell = document.createElement("div");
-    cell.className = "cal-cell";
+    const cell = document.createElement("div"); cell.className = "cal-cell";
     if (isOther) cell.classList.add("other-month");
     if (cellDate.getTime() === today.getTime()) cell.classList.add("today");
+    const dateKey = formatDate(cellDate); cell.dataset.date = dateKey;
 
-    const dateKey = formatDate(cellDate);
-    cell.dataset.date = dateKey;
+    const dayNum = document.createElement("div"); dayNum.className = "day-num";
+    dayNum.textContent = cellDate.getDate(); cell.appendChild(dayNum);
 
-    const dayNum = document.createElement("div");
-    dayNum.className = "day-num";
-    dayNum.textContent = cellDate.getDate();
-    cell.appendChild(dayNum);
-
-    // Click day → jump to week view for that week
+    // Click to go to week view for that day
     cell.addEventListener("click", e => {
       if (e.target.classList.contains("chip-remove")) return;
+      if (e.target.classList.contains("placed-chip") || e.target.closest(".placed-chip")) return;
       currentDate = new Date(cellDate);
       viewMode = "week";
       document.getElementById("btnMonth").classList.remove("active");
@@ -1096,15 +956,11 @@ function renderMonth() {
       render();
     });
 
-    // Placed food chips
-    const placedWrap = document.createElement("div");
-    placedWrap.className = "placed-foods";
+    const placedWrap = document.createElement("div"); placedWrap.className = "placed-foods";
     (placedFoods[dateKey] || []).forEach(fid => {
-      const food = FOODS.find(f => f.id === fid);
-      if (!food) return;
-      const chip = document.createElement("div");
-      chip.className = "placed-chip";
-      chip.innerHTML = `<span class="chip-emoji">${food.emoji}</span><span class="chip-name">${food.name}</span><span class="chip-remove" data-date="${dateKey}" data-fid="${fid}">✕</span>`;
+      const food = FOODS.find(f => f.id === fid); if (!food) return;
+      const chip = document.createElement("div"); chip.className = "placed-chip";
+      chip.innerHTML = `<span class="chip-emoji">${food.emoji}</span><span class="chip-name">${food.name}</span><span class="chip-remove">✕</span>`;
       chip.addEventListener("click", e => {
         e.stopPropagation();
         if (e.target.classList.contains("chip-remove")) removeFood(dateKey, fid);
@@ -1113,7 +969,6 @@ function renderMonth() {
       placedWrap.appendChild(chip);
     });
     cell.appendChild(placedWrap);
-
     setupDropZone(cell, dateKey);
     body.appendChild(cell);
   }
@@ -1122,106 +977,54 @@ function renderMonth() {
 
 /* ── Week view ── */
 function renderWeek() {
-  const shell = document.getElementById("calendarShell");
-  shell.innerHTML = "";
-
+  const shell = document.getElementById("calendarShell"); shell.innerHTML = "";
   const ws = getWeekStart(currentDate);
-  const cols = document.createElement("div");
-  cols.className = "week-cols";
-
+  const cols = document.createElement("div"); cols.className = "week-cols";
   for (let d = 0; d < 7; d++) {
-    const day = new Date(ws);
-    day.setDate(ws.getDate() + d);
-    day.setHours(0,0,0,0);
-    const dateKey = formatDate(day);
-    const isToday = day.getTime() === today.getTime();
-
-    const col = document.createElement("div");
-    col.className = "week-col" + (isToday ? " today-col" : "");
-
-    // Day header
-    const hdr = document.createElement("div");
-    hdr.className = "week-day-header";
-    hdr.innerHTML = `
-      <div class="week-day-name">${DAYS[d]}</div>
-      <div class="week-day-num">${day.getDate()}</div>
-      <div class="week-day-month">${MONTHS[day.getMonth()].slice(0,3)} ${day.getFullYear()}</div>
+    const day = new Date(ws); day.setDate(ws.getDate() + d); day.setHours(0,0,0,0);
+    const dateKey = formatDate(day), isToday = day.getTime() === today.getTime();
+    const col = document.createElement("div"); col.className = "week-col" + (isToday ? " today-col" : "");
+    col.innerHTML = `
+      <div class="week-day-header">
+        <div class="week-day-name">${DAYS[d]}</div>
+        <div class="week-day-num">${day.getDate()}</div>
+        <div class="week-day-month">${MONTHS[day.getMonth()].slice(0,3)} ${day.getFullYear()}</div>
+      </div>
     `;
-    col.appendChild(hdr);
-
-    // Meals area
-    const mealsWrap = document.createElement("div");
-    mealsWrap.className = "week-meals";
-
+    const mealsWrap = document.createElement("div"); mealsWrap.className = "week-meals";
     const foods = placedFoods[dateKey] || [];
-    if (foods.length === 0) {
-      const hint = document.createElement("div");
-      hint.className = "week-drop-hint";
-      hint.textContent = "Drop a meal here";
-      mealsWrap.appendChild(hint);
+    if (!foods.length) {
+      const hint = document.createElement("div"); hint.className = "week-drop-hint"; hint.textContent = "Drop a meal here"; mealsWrap.appendChild(hint);
     } else {
-      foods.forEach(fid => {
-        const food = FOODS.find(f => f.id === fid);
-        if (!food) return;
-        mealsWrap.appendChild(makeWeekMealCard(food, dateKey));
-      });
+      foods.forEach(fid => { const food = FOODS.find(f => f.id === fid); if (food) mealsWrap.appendChild(makeWeekCard(food, dateKey)); });
     }
-
     col.appendChild(mealsWrap);
     setupDropZone(col, dateKey);
     cols.appendChild(col);
   }
-
   shell.appendChild(cols);
 }
 
-function makeWeekMealCard(food, dateKey) {
-  const card = document.createElement("div");
-  card.className = "week-meal-card";
-
-  // Thumbnail
-  const thumb = document.createElement("div");
-  thumb.className = "week-meal-thumb";
-  thumb.textContent = food.emoji;
-  const img = new Image();
-  img.src = food.img;
-  img.alt = food.name;
+function makeWeekCard(food, dateKey) {
+  const card = document.createElement("div"); card.className = "week-meal-card";
+  const thumb = document.createElement("div"); thumb.className = "week-meal-thumb"; thumb.textContent = food.emoji;
+  const img = new Image(); img.src = food.img; img.alt = food.name;
   img.onload = () => { thumb.innerHTML = ""; thumb.appendChild(img); };
-  img.onerror = () => {};
   setTimeout(() => { if (!thumb.querySelector("img")) thumb.appendChild(img); }, 0);
   card.appendChild(thumb);
-
-  // Info row
-  const info = document.createElement("div");
-  info.className = "week-meal-info";
-  info.innerHTML = `
-    <span class="week-meal-name">${food.name}</span>
-    <span class="week-meal-tag">${food.tag}</span>
-    <button class="week-meal-remove" title="Remove">✕</button>
-  `;
-  info.querySelector(".week-meal-remove").addEventListener("click", e => {
-    e.stopPropagation();
-    removeFood(dateKey, food.id);
-  });
+  const info = document.createElement("div"); info.className = "week-meal-info";
+  info.innerHTML = `<span class="week-meal-name">${food.name}</span><span class="week-meal-tag">${food.tag}</span><button class="week-meal-remove" title="Remove">✕</button>`;
+  info.querySelector(".week-meal-remove").addEventListener("click", e => { e.stopPropagation(); removeFood(dateKey, food.id); });
   card.appendChild(info);
-
-  card.addEventListener("click", e => {
-    if (!e.target.classList.contains("week-meal-remove")) openModal(food.id);
-  });
+  card.addEventListener("click", e => { if (!e.target.classList.contains("week-meal-remove")) openModal(food.id); });
   return card;
 }
 
-/* ── Drop zone helper ── */
+/* ── Drop zones ── */
 function setupDropZone(el, dateKey) {
   el.addEventListener("dragover", e => { e.preventDefault(); el.classList.add("drop-over"); });
-  el.addEventListener("dragleave", e => {
-    if (!el.contains(e.relatedTarget)) el.classList.remove("drop-over");
-  });
-  el.addEventListener("drop", e => {
-    e.preventDefault();
-    el.classList.remove("drop-over");
-    if (dragFoodId !== null) placeFood(dateKey, dragFoodId);
-  });
+  el.addEventListener("dragleave", e => { if (!el.contains(e.relatedTarget)) el.classList.remove("drop-over"); });
+  el.addEventListener("drop", e => { e.preventDefault(); el.classList.remove("drop-over"); if (dragFoodId !== null) placeFood(dateKey, dragFoodId); });
 }
 
 function placeFood(dateKey, fid) {
@@ -1229,7 +1032,6 @@ function placeFood(dateKey, fid) {
   if (!placedFoods[dateKey].includes(fid)) placedFoods[dateKey].push(fid);
   render();
 }
-
 function removeFood(dateKey, fid) {
   if (!placedFoods[dateKey]) return;
   placedFoods[dateKey] = placedFoods[dateKey].filter(id => id !== fid);
@@ -1247,96 +1049,67 @@ document.getElementById("nextBtn").addEventListener("click", () => {
   else currentDate.setDate(currentDate.getDate() + 7);
   render();
 });
-document.getElementById("todayBtn").addEventListener("click", () => {
-  currentDate = new Date(today);
-  render();
-});
-
-/* ── View toggle ── */
-document.getElementById("btnMonth").addEventListener("click", () => {
-  viewMode = "month";
-  document.getElementById("btnMonth").classList.add("active");
-  document.getElementById("btnWeek").classList.remove("active");
-  render();
-});
-document.getElementById("btnWeek").addEventListener("click", () => {
-  viewMode = "week";
-  document.getElementById("btnWeek").classList.add("active");
-  document.getElementById("btnMonth").classList.remove("active");
-  render();
-});
+document.getElementById("todayBtn").addEventListener("click", () => { currentDate = new Date(today); render(); });
+document.getElementById("btnMonth").addEventListener("click", () => { viewMode = "month"; document.getElementById("btnMonth").classList.add("active"); document.getElementById("btnWeek").classList.remove("active"); render(); });
+document.getElementById("btnWeek").addEventListener("click", () => { viewMode = "week"; document.getElementById("btnWeek").classList.add("active"); document.getElementById("btnMonth").classList.remove("active"); render(); });
 
 /* ── Month picker ── */
 function openMonthPicker(e) {
-  const overlay = document.getElementById("monthPickerOverlay");
-  const grid = document.getElementById("monthGrid");
-  grid.innerHTML = "";
+  const overlay = document.getElementById("monthPickerOverlay"), grid = document.getElementById("monthGrid"); grid.innerHTML = "";
   MONTHS.forEach((m, i) => {
-    const btn = document.createElement("button");
-    btn.className = "month-pick-btn" + (i === currentDate.getMonth() ? " selected" : "");
+    const btn = document.createElement("button"); btn.className = "month-pick-btn" + (i === currentDate.getMonth() ? " selected" : "");
     btn.textContent = m.slice(0,3);
-    btn.addEventListener("click", () => {
-      currentDate.setMonth(i);
-      overlay.classList.remove("open");
-      document.getElementById("monthBtn")?.classList.remove("active");
-      render();
-    });
+    btn.addEventListener("click", () => { currentDate.setMonth(i); overlay.classList.remove("open"); document.getElementById("monthBtn")?.classList.remove("active"); render(); });
     grid.appendChild(btn);
   });
   const rect = e.target.getBoundingClientRect();
   document.getElementById("monthPickerBox").style.cssText = `top:${rect.bottom+8}px;left:${rect.left}px`;
-  overlay.classList.add("open");
-  e.target.classList.add("active");
-  e.stopPropagation();
+  overlay.classList.add("open"); e.target.classList.add("active"); e.stopPropagation();
 }
 document.getElementById("monthPickerOverlay").addEventListener("click", e => {
-  if (e.target === document.getElementById("monthPickerOverlay")) {
-    document.getElementById("monthPickerOverlay").classList.remove("open");
-    document.getElementById("monthBtn")?.classList.remove("active");
-  }
+  if (e.target === document.getElementById("monthPickerOverlay")) { document.getElementById("monthPickerOverlay").classList.remove("open"); document.getElementById("monthBtn")?.classList.remove("active"); }
 });
 
 /* ── Year picker ── */
 function openYearPicker(e) {
-  const overlay = document.getElementById("yearPickerOverlay");
-  const grid = document.getElementById("yearGrid");
-  grid.innerHTML = "";
+  const overlay = document.getElementById("yearPickerOverlay"), grid = document.getElementById("yearGrid"); grid.innerHTML = "";
   const cy = currentDate.getFullYear();
   for (let y = cy - 5; y <= cy + 10; y++) {
-    const btn = document.createElement("button");
-    btn.className = "year-pick-btn" + (y === cy ? " selected" : "");
+    const btn = document.createElement("button"); btn.className = "year-pick-btn" + (y === cy ? " selected" : "");
     btn.textContent = y;
-    btn.addEventListener("click", () => {
-      currentDate.setFullYear(y);
-      overlay.classList.remove("open");
-      document.getElementById("yearBtn")?.classList.remove("active");
-      render();
-    });
+    btn.addEventListener("click", () => { currentDate.setFullYear(y); overlay.classList.remove("open"); document.getElementById("yearBtn")?.classList.remove("active"); render(); });
     grid.appendChild(btn);
   }
   setTimeout(() => { grid.querySelector(".selected")?.scrollIntoView({block:"center",behavior:"instant"}); }, 10);
   const rect = e.target.getBoundingClientRect();
   document.getElementById("yearPickerBox").style.cssText = `top:${rect.bottom+8}px;left:${rect.left}px`;
-  overlay.classList.add("open");
-  e.target.classList.add("active");
-  e.stopPropagation();
+  overlay.classList.add("open"); e.target.classList.add("active"); e.stopPropagation();
 }
 document.getElementById("yearPickerOverlay").addEventListener("click", e => {
-  if (e.target === document.getElementById("yearPickerOverlay")) {
-    document.getElementById("yearPickerOverlay").classList.remove("open");
-    document.getElementById("yearBtn")?.classList.remove("active");
-  }
+  if (e.target === document.getElementById("yearPickerOverlay")) { document.getElementById("yearPickerOverlay").classList.remove("open"); document.getElementById("yearBtn")?.classList.remove("active"); }
 });
 
-/* ── Food sidebar ── */
-const ALL_TAGS = [...new Set(FOODS.map(f => f.tag))];
-let activeTag = null;
-let searchQuery = "";
+/* ── Sidebar tabs ── */
+document.getElementById("tabLibrary").addEventListener("click", () => {
+  document.getElementById("tabLibrary").classList.add("active");
+  document.getElementById("tabAdd").classList.remove("active");
+  document.getElementById("panelLibrary").classList.add("active");
+  document.getElementById("panelAdd").classList.remove("active");
+});
+document.getElementById("tabAdd").addEventListener("click", () => {
+  document.getElementById("tabAdd").classList.add("active");
+  document.getElementById("tabLibrary").classList.remove("active");
+  document.getElementById("panelAdd").classList.add("active");
+  document.getElementById("panelLibrary").classList.remove("active");
+});
+
+/* ── Food library ── */
+let ALL_TAGS = () => [...new Set(FOODS.map(f => f.tag))];
+let activeTag = null, searchQuery = "";
 
 function renderFilterTags() {
-  const wrap = document.getElementById("filterTags");
-  wrap.innerHTML = "";
-  ["All", ...ALL_TAGS].forEach(tag => {
+  const wrap = document.getElementById("filterTags"); wrap.innerHTML = "";
+  ["All", ...ALL_TAGS()].forEach(tag => {
     const btn = document.createElement("button");
     btn.className = "filter-tag" + ((tag === "All" && !activeTag) || tag === activeTag ? " active" : "");
     btn.textContent = tag;
@@ -1346,50 +1119,30 @@ function renderFilterTags() {
 }
 
 function renderFoodList() {
-  const list = document.getElementById("foodList");
-  list.innerHTML = "";
-  const filtered = FOODS.filter(f =>
-    (!activeTag || f.tag === activeTag) &&
-    (!searchQuery || f.name.toLowerCase().includes(searchQuery.toLowerCase()))
-  );
+  const list = document.getElementById("foodList"); list.innerHTML = "";
+  const filtered = FOODS.filter(f => (!activeTag || f.tag === activeTag) && (!searchQuery || f.name.toLowerCase().includes(searchQuery.toLowerCase())));
   if (!filtered.length) { list.innerHTML = '<div class="food-list-empty">No meals found</div>'; return; }
   filtered.forEach(food => {
-    const card = document.createElement("div");
-    card.className = "food-card";
-    card.draggable = true;
-
-    const imgEl = document.createElement("div");
-    imgEl.className = "food-card-img";
-    imgEl.textContent = food.emoji;
-    const img = new Image();
-    img.src = food.img; img.alt = food.name;
+    const card = document.createElement("div"); card.className = "food-card"; card.draggable = true; card.title = "Click to view · Drag to schedule";
+    const imgEl = document.createElement("div"); imgEl.className = "food-card-img"; imgEl.textContent = food.emoji;
+    const img = new Image(); img.src = food.img; img.alt = food.name;
     img.onload = () => { imgEl.innerHTML = ""; imgEl.appendChild(img); };
     setTimeout(() => { if (!imgEl.querySelector("img")) imgEl.appendChild(img); }, 0);
     card.appendChild(imgEl);
-
-    const info = document.createElement("div");
-    info.className = "food-card-info";
+    const info = document.createElement("div"); info.className = "food-card-info";
     info.innerHTML = `<div class="food-card-name">${food.name}</div><span class="food-card-tag">${food.tag}</span>`;
     card.appendChild(info);
+    const drag = document.createElement("div"); drag.className = "food-card-drag"; drag.title = "Drag to a day"; drag.textContent = "⠿";
+    card.appendChild(drag);
 
-    const btn = document.createElement("div");
-    btn.className = "food-card-click";
-    btn.title = "View recipe";
-    btn.textContent = "📖";
-    btn.addEventListener("click", e => { e.stopPropagation(); openModal(food.id); });
-    card.appendChild(btn);
+    // Single click → open modal
+    card.addEventListener("click", e => { if (!e.target.classList.contains("food-card-drag")) openModal(food.id); });
 
     card.addEventListener("dragstart", e => {
-      dragFoodId = food.id;
-      card.classList.add("dragging");
-      e.dataTransfer.effectAllowed = "copy";
-      showGhost(food);
+      dragFoodId = food.id; card.classList.add("dragging");
+      e.dataTransfer.effectAllowed = "copy"; showGhost(food);
     });
-    card.addEventListener("dragend", () => {
-      dragFoodId = null;
-      card.classList.remove("dragging");
-      hideGhost();
-    });
+    card.addEventListener("dragend", () => { dragFoodId = null; card.classList.remove("dragging"); hideGhost(); });
     list.appendChild(card);
   });
 }
@@ -1400,22 +1153,17 @@ document.getElementById("searchInput").addEventListener("input", e => { searchQu
 const ghost = document.getElementById("dragGhost");
 function showGhost(food) { ghost.innerHTML = `<span>${food.emoji}</span>${food.name}`; ghost.style.display = "flex"; }
 function hideGhost() { ghost.style.display = "none"; }
-document.addEventListener("dragover", e => {
-  if (ghost.style.display === "flex") { ghost.style.left = e.clientX + "px"; ghost.style.top = e.clientY + "px"; }
-});
+document.addEventListener("dragover", e => { if (ghost.style.display === "flex") { ghost.style.left = e.clientX + "px"; ghost.style.top = e.clientY + "px"; } });
 
 /* ── Modal ── */
 function openModal(fid) {
-  const food = FOODS.find(f => f.id === fid);
-  if (!food) return;
+  const food = FOODS.find(f => f.id === fid); if (!food) return;
   const imgWrap = document.getElementById("modalImg");
   imgWrap.innerHTML = `<div class="modal-img-fallback">${food.emoji}</div>`;
-  const img = new Image();
-  img.src = food.img; img.alt = food.name;
+  const img = new Image(); img.src = food.img; img.alt = food.name;
   img.style.cssText = "width:100%;height:100%;object-fit:cover;display:block;";
   img.onload = () => { imgWrap.innerHTML = ""; imgWrap.appendChild(img); };
   setTimeout(() => { if (!imgWrap.querySelector("img")) imgWrap.appendChild(img); }, 0);
-
   document.getElementById("modalBody").innerHTML = `
     <span class="modal-tag">${food.tag}</span>
     <div class="modal-title">${food.name}</div>
@@ -1426,11 +1174,11 @@ function openModal(fid) {
     </div>
     <div class="modal-section">
       <h3>Ingredients</h3>
-      <div class="ingredients">${food.ingredients.map(i => `<div class="ingredient">${i}</div>`).join("")}</div>
+      <div class="ingredients">${food.ingredients.map(i=>`<div class="ingredient">${i}</div>`).join("")}</div>
     </div>
     <div class="modal-section">
       <h3>Instructions</h3>
-      <ol class="steps">${food.steps.map((s,i) => `<li><div class="step-num">${i+1}</div><span>${s}</span></li>`).join("")}</ol>
+      <ol class="steps">${food.steps.map((s,i)=>`<li><div class="step-num">${i+1}</div><span>${s}</span></li>`).join("")}</ol>
     </div>
   `;
   document.getElementById("modalBg").classList.add("open");
@@ -1441,7 +1189,88 @@ document.getElementById("modalBg").addEventListener("click", e => { if (e.target
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 function closeModal() { document.getElementById("modalBg").classList.remove("open"); document.body.style.overflow = ""; }
 
+/* ── Add Recipe form ── */
+const EMOJIS = ["🍝","🐟","🥗","🌮","🥩","🥑","🍄","🫑","🥞","🍛","🍱","🫙","🍜","🥘","🫔","🥙","🌯","🥪","🍲","🫕","🍣","🍤","🥚","🧆","🥧","🍕","🍔","🌽","🥦","🍅"];
+let selectedEmoji = "🍽️";
+
+function initEmojiRow() {
+  const row = document.getElementById("emojiRow");
+  EMOJIS.forEach(em => {
+    const btn = document.createElement("div"); btn.className = "emoji-opt"; btn.textContent = em;
+    btn.addEventListener("click", () => {
+      row.querySelectorAll(".emoji-opt").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected"); selectedEmoji = em;
+    });
+    row.appendChild(btn);
+  });
+  row.firstChild.classList.add("selected"); selectedEmoji = EMOJIS[0];
+}
+
+function addDynItem(listId, placeholder) {
+  const list = document.getElementById(listId);
+  const item = document.createElement("div"); item.className = "dyn-item";
+  const input = document.createElement("input"); input.type = "text"; input.placeholder = placeholder;
+  const removeBtn = document.createElement("button"); removeBtn.className = "dyn-remove"; removeBtn.textContent = "✕";
+  removeBtn.addEventListener("click", () => { if (list.children.length > 1) item.remove(); });
+  item.appendChild(input); item.appendChild(removeBtn);
+  list.appendChild(item);
+  input.focus();
+}
+
+function getDynValues(listId) {
+  return [...document.getElementById(listId).querySelectorAll("input")].map(i => i.value.trim()).filter(Boolean);
+}
+
+document.getElementById("addIngredient").addEventListener("click", () => addDynItem("ingredientList", "e.g. 2 cups flour"));
+document.getElementById("addStep").addEventListener("click", () => addDynItem("stepList", "e.g. Preheat oven to 180°C"));
+
+document.getElementById("submitRecipe").addEventListener("click", () => {
+  const name = document.getElementById("rName").value.trim();
+  if (!name) { document.getElementById("rName").focus(); document.getElementById("rName").style.borderColor = "#f87171"; return; }
+  document.getElementById("rName").style.borderColor = "";
+
+  const newFood = {
+    id: nextId++,
+    name,
+    emoji: selectedEmoji,
+    tag: document.getElementById("rTag").value,
+    time: document.getElementById("rTime").value.trim() || "—",
+    servings: parseInt(document.getElementById("rServings").value) || 2,
+    calories: parseInt(document.getElementById("rCalories").value) || 0,
+    img: document.getElementById("rImg").value.trim() || "",
+    ingredients: getDynValues("ingredientList"),
+    steps: getDynValues("stepList")
+  };
+
+  FOODS.push(newFood);
+  renderFilterTags();
+  renderFoodList();
+
+  // Reset form
+  document.getElementById("rName").value = "";
+  document.getElementById("rTime").value = "";
+  document.getElementById("rServings").value = "2";
+  document.getElementById("rCalories").value = "";
+  document.getElementById("rImg").value = "";
+  document.getElementById("ingredientList").innerHTML = "";
+  document.getElementById("stepList").innerHTML = "";
+  document.getElementById("emojiRow").querySelectorAll(".emoji-opt").forEach((b,i) => b.classList.toggle("selected", i===0));
+  selectedEmoji = EMOJIS[0];
+
+  // Success flash + switch to library
+  const succ = document.getElementById("recipeSuccess"); succ.style.display = "block";
+  setTimeout(() => {
+    succ.style.display = "none";
+    document.getElementById("tabLibrary").click();
+    activeTag = newFood.tag;
+    renderFilterTags(); renderFoodList();
+  }, 1400);
+});
+
 /* ── Init ── */
+initEmojiRow();
+addDynItem("ingredientList", "e.g. 2 cups flour");
+addDynItem("stepList", "e.g. Preheat oven to 180°C");
 render();
 renderFilterTags();
 renderFoodList();
