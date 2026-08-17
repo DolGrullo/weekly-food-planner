@@ -504,6 +504,25 @@
   }
   .sidebar-search input:focus { border-color: var(--teal); }
   .sidebar-search input::placeholder { color: var(--teal-light); }
+  .add-recipe-row {
+    background: var(--white);
+    padding: 0 14px 10px;
+    border-bottom: 1px solid var(--teal-pale);
+  }
+  .add-recipe-btn {
+    width: 100%;
+    background: var(--accent);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .add-recipe-btn:hover { background: #f4511e; transform: translateY(-1px); }
+
   .filter-tags {
     background: var(--white);
     padding: 8px 14px;
@@ -719,6 +738,86 @@
     margin-top: 1px;
   }
 
+  /* ── Modal action bar (edit/delete on recipe view) ── */
+  .modal-actions { display: flex; gap: 8px; margin-bottom: 16px; }
+  .modal-action-btn {
+    background: var(--teal-pale);
+    color: var(--teal-dark);
+    border: none;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .modal-action-btn:hover { background: var(--teal); color: var(--white); }
+  .modal-action-btn.danger:hover { background: #e53935; color: var(--white); }
+
+  /* ── Recipe editor form ── */
+  .editor-body { padding: 24px 28px 28px; }
+  .editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .editor-header h2 { font-size: 1.4rem; font-weight: 800; color: var(--teal-dark); }
+  .editor-close {
+    background: var(--teal-pale);
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+  }
+  .editor-close:hover { background: var(--teal-light); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .form-field { display: flex; flex-direction: column; gap: 5px; }
+  .form-field.full { grid-column: 1 / -1; }
+  .form-field label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-mid);
+  }
+  .form-field input, .form-field textarea {
+    border: 2px solid var(--teal-pale);
+    border-radius: 10px;
+    padding: 8px 11px;
+    font-size: 0.85rem;
+    font-family: inherit;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+  .form-field input:focus, .form-field textarea:focus { border-color: var(--teal); }
+  .form-hint { font-size: 0.7rem; color: var(--teal-mid); margin-top: -2px; }
+  .editor-submit {
+    width: 100%;
+    background: var(--teal);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s;
+  }
+  .editor-submit:hover { background: var(--teal-dark); }
+
   /* Drag ghost */
   .drag-ghost {
     position: fixed;
@@ -777,6 +876,9 @@
     <div class="sidebar-search">
       <input type="text" id="searchInput" placeholder="Search meals…">
     </div>
+    <div class="add-recipe-row">
+      <button class="add-recipe-btn" id="addRecipeBtn">+ Add Recipe</button>
+    </div>
     <div class="filter-tags" id="filterTags"></div>
     <div class="food-list" id="foodList"></div>
     <div class="scroll-hint">Drag a meal onto any day ↑</div>
@@ -810,11 +912,67 @@
   </div>
 </div>
 
+<!-- Recipe add/edit modal -->
+<div class="modal-bg" id="editorBg">
+  <div class="modal" style="max-width:600px;">
+    <div class="editor-body">
+      <div class="editor-header">
+        <h2 id="editorTitle">Add Recipe</h2>
+        <button class="editor-close" id="editorClose">✕</button>
+      </div>
+      <form id="editorForm">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="fName">Name</label>
+            <input type="text" id="fName" name="name" required placeholder="e.g. Lemon Chicken">
+          </div>
+          <div class="form-field">
+            <label for="fEmoji">Emoji</label>
+            <input type="text" id="fEmoji" name="emoji" placeholder="🍽️" maxlength="4">
+          </div>
+          <div class="form-field">
+            <label for="fTag">Category</label>
+            <input type="text" id="fTag" name="tag" required placeholder="Breakfast / Lunch / Dinner…" list="tagOptions">
+            <datalist id="tagOptions"></datalist>
+          </div>
+          <div class="form-field">
+            <label for="fTime">Time</label>
+            <input type="text" id="fTime" name="time" placeholder="e.g. 20 min">
+          </div>
+          <div class="form-field">
+            <label for="fServings">Servings</label>
+            <input type="number" id="fServings" name="servings" min="1" placeholder="2">
+          </div>
+          <div class="form-field">
+            <label for="fCalories">Calories</label>
+            <input type="number" id="fCalories" name="calories" min="0" placeholder="450">
+          </div>
+          <div class="form-field full">
+            <label for="fImg">Image URL (optional)</label>
+            <input type="url" id="fImg" name="img" placeholder="https://…">
+          </div>
+          <div class="form-field full">
+            <label for="fIngredients">Ingredients</label>
+            <textarea id="fIngredients" name="ingredients" rows="4" placeholder="One per line, e.g.&#10;200g spaghetti&#10;2 eggs"></textarea>
+            <div class="form-hint">One ingredient per line</div>
+          </div>
+          <div class="form-field full">
+            <label for="fSteps">Instructions</label>
+            <textarea id="fSteps" name="steps" rows="5" placeholder="One step per line, in order"></textarea>
+            <div class="form-hint">One step per line, in order</div>
+          </div>
+        </div>
+        <button type="submit" class="editor-submit" id="editorSubmit">Save Recipe</button>
+      </form>
+    </div>
+  </div>
+</div>
+
 <div class="drag-ghost" id="dragGhost"></div>
 
 <script>
 /* ── Data ── */
-const FOODS = [
+const BUILTIN_FOODS = [
   {
     id: 1, name: "Pasta Carbonara", emoji: "🍝", tag: "Dinner",
     time: "25 min", servings: 2, calories: 520,
@@ -971,6 +1129,30 @@ const FOODS = [
   }
 ];
 
+/* ── Persistence (recipes + meal plan live in localStorage, no server needed) ── */
+const CUSTOM_KEY  = 'wfp_customFoods';   // user-added or user-edited recipes
+const DELETED_KEY = 'wfp_deletedFoodIds'; // built-in recipes the user deleted
+const PLACED_KEY  = 'wfp_placedFoods';    // meal plan (date -> [foodId,...])
+
+function loadJSON(key, fallback) {
+  try { const v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; }
+  catch { return fallback; }
+}
+function saveJSON(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+
+let customFoods = loadJSON(CUSTOM_KEY, []);
+let deletedIds  = loadJSON(DELETED_KEY, []);
+
+let FOODS = [];
+function rebuildFoods() {
+  const customIds = new Set(customFoods.map(f => f.id));
+  FOODS = [
+    ...BUILTIN_FOODS.filter(f => !deletedIds.includes(f.id) && !customIds.has(f.id)),
+    ...customFoods.filter(f => !deletedIds.includes(f.id))
+  ];
+}
+rebuildFoods();
+
 /* ── State ── */
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const DAYS   = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
@@ -980,7 +1162,7 @@ today.setHours(0,0,0,0);
 
 let currentDate = new Date(today); // anchor date
 let viewMode = "month";            // "month" | "week"
-let placedFoods = {};              // { "YYYY-MM-DD": [foodId, ...] }
+let placedFoods = loadJSON(PLACED_KEY, {}); // { "YYYY-MM-DD": [foodId, ...] }
 let dragFoodId = null;
 
 function formatDate(d) {
@@ -1227,12 +1409,14 @@ function setupDropZone(el, dateKey) {
 function placeFood(dateKey, fid) {
   if (!placedFoods[dateKey]) placedFoods[dateKey] = [];
   if (!placedFoods[dateKey].includes(fid)) placedFoods[dateKey].push(fid);
+  saveJSON(PLACED_KEY, placedFoods);
   render();
 }
 
 function removeFood(dateKey, fid) {
   if (!placedFoods[dateKey]) return;
   placedFoods[dateKey] = placedFoods[dateKey].filter(id => id !== fid);
+  saveJSON(PLACED_KEY, placedFoods);
   render();
 }
 
@@ -1329,14 +1513,14 @@ document.getElementById("yearPickerOverlay").addEventListener("click", e => {
 });
 
 /* ── Food sidebar ── */
-const ALL_TAGS = [...new Set(FOODS.map(f => f.tag))];
 let activeTag = null;
 let searchQuery = "";
 
 function renderFilterTags() {
   const wrap = document.getElementById("filterTags");
   wrap.innerHTML = "";
-  ["All", ...ALL_TAGS].forEach(tag => {
+  const allTags = [...new Set(FOODS.map(f => f.tag))];
+  ["All", ...allTags].forEach(tag => {
     const btn = document.createElement("button");
     btn.className = "filter-tag" + ((tag === "All" && !activeTag) || tag === activeTag ? " active" : "");
     btn.textContent = tag;
@@ -1417,6 +1601,10 @@ function openModal(fid) {
   setTimeout(() => { if (!imgWrap.querySelector("img")) imgWrap.appendChild(img); }, 0);
 
   document.getElementById("modalBody").innerHTML = `
+    <div class="modal-actions">
+      <button class="modal-action-btn" id="modalEditBtn">✏️ Edit</button>
+      <button class="modal-action-btn danger" id="modalDeleteBtn">🗑️ Delete</button>
+    </div>
     <span class="modal-tag">${food.tag}</span>
     <div class="modal-title">${food.name}</div>
     <div class="modal-meta">
@@ -1433,6 +1621,8 @@ function openModal(fid) {
       <ol class="steps">${food.steps.map((s,i) => `<li><div class="step-num">${i+1}</div><span>${s}</span></li>`).join("")}</ol>
     </div>
   `;
+  document.getElementById("modalEditBtn").addEventListener("click", () => { closeModal(); openEditor(food); });
+  document.getElementById("modalDeleteBtn").addEventListener("click", () => { closeModal(); deleteFood(food.id); });
   document.getElementById("modalBg").classList.add("open");
   document.body.style.overflow = "hidden";
 }
@@ -1440,6 +1630,96 @@ document.getElementById("modalClose").addEventListener("click", closeModal);
 document.getElementById("modalBg").addEventListener("click", e => { if (e.target === document.getElementById("modalBg")) closeModal(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 function closeModal() { document.getElementById("modalBg").classList.remove("open"); document.body.style.overflow = ""; }
+
+/* ── Recipe editor (add / edit) ── */
+const editorBg = document.getElementById("editorBg");
+const editorForm = document.getElementById("editorForm");
+let editingId = null;
+
+function openEditor(food) {
+  editingId = food ? food.id : null;
+  document.getElementById("editorTitle").textContent = food ? "Edit Recipe" : "Add Recipe";
+  document.getElementById("editorSubmit").textContent = food ? "Save Changes" : "Save Recipe";
+
+  const tagOptions = document.getElementById("tagOptions");
+  tagOptions.innerHTML = [...new Set(FOODS.map(f => f.tag))].map(t => `<option value="${t}">`).join("");
+
+  editorForm.reset();
+  if (food) {
+    editorForm.name.value = food.name;
+    editorForm.emoji.value = food.emoji || "";
+    editorForm.tag.value = food.tag || "";
+    editorForm.time.value = food.time || "";
+    editorForm.servings.value = food.servings || "";
+    editorForm.calories.value = food.calories || "";
+    editorForm.img.value = food.img || "";
+    editorForm.ingredients.value = (food.ingredients || []).join("\n");
+    editorForm.steps.value = (food.steps || []).join("\n");
+  }
+  editorBg.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeEditor() {
+  editorBg.classList.remove("open");
+  document.body.style.overflow = "";
+  editingId = null;
+}
+
+document.getElementById("addRecipeBtn").addEventListener("click", () => openEditor(null));
+document.getElementById("editorClose").addEventListener("click", closeEditor);
+editorBg.addEventListener("click", e => { if (e.target === editorBg) closeEditor(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && editorBg.classList.contains("open")) closeEditor(); });
+
+editorForm.addEventListener("submit", e => {
+  e.preventDefault();
+  const fd = new FormData(editorForm);
+  const name = fd.get("name").trim();
+  if (!name) return;
+
+  const food = {
+    id: editingId ?? Date.now(),
+    name,
+    emoji: fd.get("emoji").trim() || "🍽️",
+    tag: fd.get("tag").trim() || "Other",
+    time: fd.get("time").trim() || "—",
+    servings: Number(fd.get("servings")) || 1,
+    calories: Number(fd.get("calories")) || 0,
+    img: fd.get("img").trim(),
+    ingredients: fd.get("ingredients").split("\n").map(s => s.trim()).filter(Boolean),
+    steps: fd.get("steps").split("\n").map(s => s.trim()).filter(Boolean),
+  };
+
+  customFoods = customFoods.filter(f => f.id !== food.id);
+  customFoods.push(food);
+  deletedIds = deletedIds.filter(id => id !== food.id); // editing a built-in "un-deletes" it under the new data
+  saveJSON(CUSTOM_KEY, customFoods);
+  saveJSON(DELETED_KEY, deletedIds);
+  rebuildFoods();
+
+  closeEditor();
+  renderFilterTags();
+  renderFoodList();
+  render();
+});
+
+function deleteFood(id) {
+  if (!confirm("Delete this recipe? This can't be undone.")) return;
+  customFoods = customFoods.filter(f => f.id !== id);
+  if (!deletedIds.includes(id)) deletedIds.push(id);
+  saveJSON(CUSTOM_KEY, customFoods);
+  saveJSON(DELETED_KEY, deletedIds);
+  rebuildFoods();
+
+  Object.keys(placedFoods).forEach(k => {
+    placedFoods[k] = placedFoods[k].filter(fid => fid !== id);
+  });
+  saveJSON(PLACED_KEY, placedFoods);
+
+  renderFilterTags();
+  renderFoodList();
+  render();
+}
 
 /* ── Init ── */
 render();
