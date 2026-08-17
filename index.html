@@ -718,9 +718,7 @@
     padding-bottom: 6px;
     border-bottom: 2px solid var(--teal-pale);
   }
-  .ingredients { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
-  .ingredient { display: flex; align-items: center; gap: 6px; font-size: 0.83rem; color: var(--text-dark); }
-  .ingredient::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+  .ingredients { display: flex; flex-direction: column; gap: 6px; }
   .steps { list-style: none; display: flex; flex-direction: column; gap: 10px; }
   .steps li { display: flex; gap: 12px; font-size: 0.83rem; color: var(--text-dark); line-height: 1.5; }
   .step-num {
@@ -818,6 +816,165 @@
   }
   .editor-submit:hover { background: var(--teal-dark); }
 
+  /* ── Sidebar tabs ── */
+  .sidebar-tabs {
+    display: flex;
+    background: var(--teal-dark);
+    padding: 0 10px;
+  }
+  .sidebar-tab {
+    flex: 1;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 10px 6px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .sidebar-tab:hover { color: rgba(255,255,255,0.9); }
+  .sidebar-tab.active { color: var(--white); border-bottom-color: var(--accent); }
+
+  /* ── Inventory panel ── */
+  .inventory-add {
+    background: var(--white);
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--teal-pale);
+    display: grid;
+    grid-template-columns: 1fr 56px 64px 30px;
+    gap: 6px;
+  }
+  .inventory-add input {
+    border: 2px solid var(--teal-pale);
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 0.78rem;
+    color: var(--text-dark);
+    outline: none;
+    min-width: 0;
+    transition: border-color 0.2s;
+  }
+  .inventory-add input:focus { border-color: var(--teal); }
+  .inventory-add-btn {
+    background: var(--teal);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .inventory-add-btn:hover { background: var(--teal-dark); }
+  .inventory-list {
+    background: var(--white);
+    border-radius: 0 0 16px 16px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: calc(100vh - 300px);
+    overflow-y: auto;
+    box-shadow: var(--shadow);
+  }
+  .inventory-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--teal-xpale);
+    border: 2px solid var(--teal-pale);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .inventory-item-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--teal-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .inventory-item-qty {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-mid);
+    background: var(--white);
+    border-radius: 6px;
+    padding: 3px 8px;
+    white-space: nowrap;
+  }
+  .inventory-item-qty.zero { color: #c62828; background: #fdecea; }
+  .inventory-item-del {
+    background: none;
+    border: none;
+    color: var(--text-mid);
+    font-size: 0.8rem;
+    cursor: pointer;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+  }
+  .inventory-item-del:hover { background: #fdecea; color: #c62828; }
+
+  /* ── Ingredient stock badges (in recipe modal) ── */
+  .ingredient {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.83rem;
+    color: var(--text-dark);
+    background: var(--teal-xpale);
+    border-radius: 8px;
+    padding: 6px 10px 6px 8px;
+  }
+  .ingredient-text { display: flex; align-items: center; gap: 6px; }
+  .ingredient-text::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+  .ingredient-stock {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .ingredient-stock.ok { background: #e3f6ea; color: #2e7d32; }
+  .ingredient-stock.short { background: #fdecea; color: #c62828; }
+  .ingredient-stock.neutral { background: var(--teal-pale); color: var(--text-mid); }
+
+  /* Shortage badge on placed meals */
+  .shortage-flag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #e53935;
+    color: var(--white);
+    border-radius: 50%;
+    width: 15px;
+    height: 15px;
+    font-size: 0.62rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  /* ── Sync status ── */
+  .sync-status {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.7);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: #ffca28; flex-shrink: 0; transition: background 0.2s; }
+  .sync-dot.synced { background: #66bb6a; }
+  .sync-dot.error { background: #ef5350; }
+
   /* Drag ghost */
   .drag-ghost {
     position: fixed;
@@ -850,7 +1007,10 @@
 
 <header>
   <h1><span>🥗</span> Weekly Food Planner</h1>
-  <div style="color:rgba(255,255,255,0.7); font-size:0.82rem;">Drag meals onto days · Click to view recipe</div>
+  <div style="display:flex; align-items:center; gap:18px;">
+    <div style="color:rgba(255,255,255,0.7); font-size:0.82rem;">Drag meals onto days · Click to view recipe</div>
+    <div class="sync-status" id="syncStatus"><span class="sync-dot" id="syncDot"></span><span id="syncLabel">Connecting…</span></div>
+  </div>
 </header>
 
 <div class="app">
@@ -873,15 +1033,32 @@
   <!-- Sidebar -->
   <div class="sidebar">
     <div class="sidebar-title">🍽️ Food Library</div>
-    <div class="sidebar-search">
-      <input type="text" id="searchInput" placeholder="Search meals…">
+    <div class="sidebar-tabs">
+      <button class="sidebar-tab active" id="tabRecipes">Recipes</button>
+      <button class="sidebar-tab" id="tabInventory">🧊 Inventory</button>
     </div>
-    <div class="add-recipe-row">
-      <button class="add-recipe-btn" id="addRecipeBtn">+ Add Recipe</button>
+
+    <div id="recipesPanel">
+      <div class="sidebar-search">
+        <input type="text" id="searchInput" placeholder="Search meals…">
+      </div>
+      <div class="add-recipe-row">
+        <button class="add-recipe-btn" id="addRecipeBtn">+ Add Recipe</button>
+      </div>
+      <div class="filter-tags" id="filterTags"></div>
+      <div class="food-list" id="foodList"></div>
+      <div class="scroll-hint">Drag a meal onto any day ↑</div>
     </div>
-    <div class="filter-tags" id="filterTags"></div>
-    <div class="food-list" id="foodList"></div>
-    <div class="scroll-hint">Drag a meal onto any day ↑</div>
+
+    <div id="inventoryPanel" style="display:none;">
+      <form class="inventory-add" id="inventoryAddForm">
+        <input type="text" id="invName" placeholder="Item, e.g. Butter" required>
+        <input type="number" id="invQty" placeholder="Qty" min="0" step="any" required>
+        <input type="text" id="invUnit" placeholder="unit">
+        <button type="submit" class="inventory-add-btn" title="Add to fridge">+</button>
+      </form>
+      <div class="inventory-list" id="inventoryList"></div>
+    </div>
   </div>
 </div>
 
@@ -1129,10 +1306,16 @@ const BUILTIN_FOODS = [
   }
 ];
 
-/* ── Persistence (recipes + meal plan live in localStorage, no server needed) ── */
-const CUSTOM_KEY  = 'wfp_customFoods';   // user-added or user-edited recipes
-const DELETED_KEY = 'wfp_deletedFoodIds'; // built-in recipes the user deleted
-const PLACED_KEY  = 'wfp_placedFoods';    // meal plan (date -> [foodId,...])
+/* ── Persistence: localStorage cache + Supabase as the cross-device source of truth ── */
+const CUSTOM_KEY    = 'wfp_customFoods';    // user-added or user-edited recipes
+const DELETED_KEY   = 'wfp_deletedFoodIds'; // built-in recipes the user deleted
+const PLACED_KEY     = 'wfp_placedFoods';    // meal plan (date -> [foodId,...])
+const INVENTORY_KEY = 'wfp_inventory';      // fridge inventory
+
+const SUPABASE_URL   = 'https://tgjorknwmqubcfindayu.supabase.co';
+const SUPABASE_KEY   = 'sb_publishable_xsdvs-y4tFISgEKYnM45kg_XWi0qmcq';
+const SUPABASE_TABLE = 'app_state';
+const STATE_ID       = 'state';
 
 function loadJSON(key, fallback) {
   try { const v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; }
@@ -1142,6 +1325,7 @@ function saveJSON(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
 
 let customFoods = loadJSON(CUSTOM_KEY, []);
 let deletedIds  = loadJSON(DELETED_KEY, []);
+let inventory   = loadJSON(INVENTORY_KEY, []); // [{id, name, qty, unit}]
 
 let FOODS = [];
 function rebuildFoods() {
@@ -1164,6 +1348,143 @@ let currentDate = new Date(today); // anchor date
 let viewMode = "month";            // "month" | "week"
 let placedFoods = loadJSON(PLACED_KEY, {}); // { "YYYY-MM-DD": [foodId, ...] }
 let dragFoodId = null;
+
+/* ── Cross-device sync (Supabase) ── */
+function setSyncStatus(state, label) {
+  const dot = document.getElementById('syncDot');
+  const lbl = document.getElementById('syncLabel');
+  if (!dot || !lbl) return;
+  dot.classList.remove('synced', 'error');
+  if (state === 'synced') dot.classList.add('synced');
+  if (state === 'error') dot.classList.add('error');
+  lbl.textContent = label;
+}
+
+function currentState() {
+  return { customFoods, deletedIds, placedFoods, inventory };
+}
+
+function persistLocal() {
+  saveJSON(CUSTOM_KEY, customFoods);
+  saveJSON(DELETED_KEY, deletedIds);
+  saveJSON(PLACED_KEY, placedFoods);
+  saveJSON(INVENTORY_KEY, inventory);
+}
+
+async function pushRemoteState() {
+  try {
+    setSyncStatus('syncing', 'Syncing…');
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}`, {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
+        'Content-Type': 'application/json',
+        Prefer: 'resolution=merge-duplicates'
+      },
+      body: JSON.stringify([{ id: STATE_ID, data: currentState(), updated_at: new Date().toISOString() }])
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    setSyncStatus('synced', 'Synced across devices');
+  } catch (e) {
+    setSyncStatus('error', 'Sync failed — saved on this device only');
+  }
+}
+
+function persistAll() {
+  persistLocal();
+  pushRemoteState();
+}
+
+async function fetchRemoteState() {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?id=eq.${STATE_ID}&select=data`, {
+    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const rows = await res.json();
+  return rows.length ? rows[0].data : null;
+}
+
+async function initRemoteSync() {
+  try {
+    setSyncStatus('syncing', 'Connecting…');
+    const remote = await fetchRemoteState();
+    if (remote) {
+      customFoods  = remote.customFoods  || [];
+      deletedIds   = remote.deletedIds   || [];
+      placedFoods  = remote.placedFoods  || {};
+      inventory    = remote.inventory    || [];
+      rebuildFoods();
+      persistLocal();
+      renderFilterTags();
+      renderFoodList();
+      renderInventory();
+      render();
+      setSyncStatus('synced', 'Synced across devices');
+    } else {
+      // First device to connect — seed the shared record with what's here.
+      await pushRemoteState();
+    }
+  } catch (e) {
+    setSyncStatus('error', 'Offline — using this device only');
+  }
+}
+
+/* ── Ingredient parsing & inventory matching ── */
+const KNOWN_UNITS = new Set([
+  'g','gram','grams','kg','kilogram','kilograms','ml','milliliter','milliliters',
+  'l','liter','liters','litre','litres','cup','cups','tbsp','tablespoon','tablespoons',
+  'tsp','teaspoon','teaspoons','oz','ounce','ounces','lb','lbs','pound','pounds',
+  'clove','cloves','slice','slices','can','cans','block','blocks','head','heads',
+  'sprig','sprigs','pinch','pinches','bunch','bunches','fillet','fillets','stick','sticks',
+  'piece','pieces','sheet','sheets','jar','jars','package','packages','pack','packs'
+]);
+
+function parseQtyValue(s) {
+  if (s.includes('/')) { const [a, b] = s.split('/').map(Number); return b ? a / b : a; }
+  return parseFloat(s);
+}
+
+function parseIngredient(raw) {
+  const m = raw.match(/^(\d+(?:\/\d+)?(?:\.\d+)?)\s*([a-zA-Z]*)\s*(.*)$/);
+  if (!m || !m[1]) return { qty: null, unit: '', name: raw.trim(), raw };
+  const qty = parseQtyValue(m[1]);
+  const word = (m[2] || '').trim();
+  const rest = (m[3] || '').trim();
+  if (word && KNOWN_UNITS.has(word.toLowerCase())) {
+    return { qty, unit: word.toLowerCase(), name: rest, raw };
+  }
+  const name = (word ? word + ' ' + rest : rest).trim();
+  return { qty, unit: '', name, raw };
+}
+
+function normalizeName(s) {
+  return s.toLowerCase().trim().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ');
+}
+
+function findInventoryItem(name) {
+  const norm = normalizeName(name);
+  const stripped = norm.replace(/s$/, '');
+  return inventory.find(i => {
+    const n = normalizeName(i.name);
+    return n === norm || n === stripped || n.replace(/s$/, '') === stripped;
+  }) || null;
+}
+
+// Ingredients with a matched inventory entry that falls short (missing items count as 0 on hand).
+function getShortages(food) {
+  const shortages = [];
+  (food.ingredients || []).forEach(raw => {
+    const { qty, unit, name } = parseIngredient(raw);
+    if (qty == null) return;
+    const item = findInventoryItem(name);
+    const have = item ? Number(item.qty) || 0 : 0;
+    const haveUnit = item ? (item.unit || '') : '';
+    const comparable = !unit || !haveUnit || unit.toLowerCase() === haveUnit.toLowerCase();
+    if (comparable && have < qty) shortages.push({ name, need: qty, unit, have, haveUnit });
+  });
+  return shortages;
+}
 
 function formatDate(d) {
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -1286,7 +1607,8 @@ function renderMonth() {
       if (!food) return;
       const chip = document.createElement("div");
       chip.className = "placed-chip";
-      chip.innerHTML = `<span class="chip-emoji">${food.emoji}</span><span class="chip-name">${food.name}</span><span class="chip-remove" data-date="${dateKey}" data-fid="${fid}">✕</span>`;
+      const shortFlag = getShortages(food).length ? `<span class="shortage-flag" title="Missing ingredients — check the fridge">!</span>` : '';
+      chip.innerHTML = `<span class="chip-emoji">${food.emoji}</span><span class="chip-name">${food.name}</span>${shortFlag}<span class="chip-remove" data-date="${dateKey}" data-fid="${fid}">✕</span>`;
       chip.addEventListener("click", e => {
         e.stopPropagation();
         if (e.target.classList.contains("chip-remove")) removeFood(dateKey, fid);
@@ -1365,19 +1687,21 @@ function makeWeekMealCard(food, dateKey) {
   const thumb = document.createElement("div");
   thumb.className = "week-meal-thumb";
   thumb.textContent = food.emoji;
-  const img = new Image();
-  img.src = food.img;
-  img.alt = food.name;
-  img.onload = () => { thumb.innerHTML = ""; thumb.appendChild(img); };
-  img.onerror = () => {};
-  setTimeout(() => { if (!thumb.querySelector("img")) thumb.appendChild(img); }, 0);
+  if (food.img) {
+    const img = new Image();
+    img.src = food.img;
+    img.alt = food.name;
+    img.onload = () => { thumb.innerHTML = ""; thumb.appendChild(img); };
+  }
   card.appendChild(thumb);
 
   // Info row
   const info = document.createElement("div");
   info.className = "week-meal-info";
+  const shortFlag = getShortages(food).length ? `<span class="shortage-flag" title="Missing ingredients — check the fridge">!</span>` : '';
   info.innerHTML = `
     <span class="week-meal-name">${food.name}</span>
+    ${shortFlag}
     <span class="week-meal-tag">${food.tag}</span>
     <button class="week-meal-remove" title="Remove">✕</button>
   `;
@@ -1409,14 +1733,14 @@ function setupDropZone(el, dateKey) {
 function placeFood(dateKey, fid) {
   if (!placedFoods[dateKey]) placedFoods[dateKey] = [];
   if (!placedFoods[dateKey].includes(fid)) placedFoods[dateKey].push(fid);
-  saveJSON(PLACED_KEY, placedFoods);
+  persistAll();
   render();
 }
 
 function removeFood(dateKey, fid) {
   if (!placedFoods[dateKey]) return;
   placedFoods[dateKey] = placedFoods[dateKey].filter(id => id !== fid);
-  saveJSON(PLACED_KEY, placedFoods);
+  persistAll();
   render();
 }
 
@@ -1545,10 +1869,11 @@ function renderFoodList() {
     const imgEl = document.createElement("div");
     imgEl.className = "food-card-img";
     imgEl.textContent = food.emoji;
-    const img = new Image();
-    img.src = food.img; img.alt = food.name;
-    img.onload = () => { imgEl.innerHTML = ""; imgEl.appendChild(img); };
-    setTimeout(() => { if (!imgEl.querySelector("img")) imgEl.appendChild(img); }, 0);
+    if (food.img) {
+      const img = new Image();
+      img.src = food.img; img.alt = food.name;
+      img.onload = () => { imgEl.innerHTML = ""; imgEl.appendChild(img); };
+    }
     card.appendChild(imgEl);
 
     const info = document.createElement("div");
@@ -1589,16 +1914,35 @@ document.addEventListener("dragover", e => {
 });
 
 /* ── Modal ── */
+function renderIngredientRow(raw) {
+  const { qty, unit, name } = parseIngredient(raw);
+  let stockHtml = '';
+  if (qty != null) {
+    const item = findInventoryItem(name);
+    const have = item ? Number(item.qty) || 0 : 0;
+    const haveUnit = item ? (item.unit || '') : '';
+    const comparable = !unit || !haveUnit || unit.toLowerCase() === haveUnit.toLowerCase();
+    if (comparable) {
+      const cls = have < qty ? 'short' : 'ok';
+      stockHtml = `<span class="ingredient-stock ${cls}">${have}${haveUnit ? ' ' + haveUnit : ''} in fridge</span>`;
+    } else {
+      stockHtml = `<span class="ingredient-stock neutral">${have} ${haveUnit} in fridge</span>`;
+    }
+  }
+  return `<div class="ingredient"><span class="ingredient-text">${raw}</span>${stockHtml}</div>`;
+}
+
 function openModal(fid) {
   const food = FOODS.find(f => f.id === fid);
   if (!food) return;
   const imgWrap = document.getElementById("modalImg");
   imgWrap.innerHTML = `<div class="modal-img-fallback">${food.emoji}</div>`;
-  const img = new Image();
-  img.src = food.img; img.alt = food.name;
-  img.style.cssText = "width:100%;height:100%;object-fit:cover;display:block;";
-  img.onload = () => { imgWrap.innerHTML = ""; imgWrap.appendChild(img); };
-  setTimeout(() => { if (!imgWrap.querySelector("img")) imgWrap.appendChild(img); }, 0);
+  if (food.img) {
+    const img = new Image();
+    img.src = food.img; img.alt = food.name;
+    img.style.cssText = "width:100%;height:100%;object-fit:cover;display:block;";
+    img.onload = () => { imgWrap.innerHTML = ""; imgWrap.appendChild(img); };
+  }
 
   document.getElementById("modalBody").innerHTML = `
     <div class="modal-actions">
@@ -1613,8 +1957,8 @@ function openModal(fid) {
       <span>🔥 ${food.calories} cal</span>
     </div>
     <div class="modal-section">
-      <h3>Ingredients</h3>
-      <div class="ingredients">${food.ingredients.map(i => `<div class="ingredient">${i}</div>`).join("")}</div>
+      <h3>Ingredients vs. Fridge</h3>
+      <div class="ingredients">${food.ingredients.map(i => renderIngredientRow(i)).join("")}</div>
     </div>
     <div class="modal-section">
       <h3>Instructions</h3>
@@ -1693,9 +2037,8 @@ editorForm.addEventListener("submit", e => {
   customFoods = customFoods.filter(f => f.id !== food.id);
   customFoods.push(food);
   deletedIds = deletedIds.filter(id => id !== food.id); // editing a built-in "un-deletes" it under the new data
-  saveJSON(CUSTOM_KEY, customFoods);
-  saveJSON(DELETED_KEY, deletedIds);
   rebuildFoods();
+  persistAll();
 
   closeEditor();
   renderFilterTags();
@@ -1707,24 +2050,88 @@ function deleteFood(id) {
   if (!confirm("Delete this recipe? This can't be undone.")) return;
   customFoods = customFoods.filter(f => f.id !== id);
   if (!deletedIds.includes(id)) deletedIds.push(id);
-  saveJSON(CUSTOM_KEY, customFoods);
-  saveJSON(DELETED_KEY, deletedIds);
   rebuildFoods();
 
   Object.keys(placedFoods).forEach(k => {
     placedFoods[k] = placedFoods[k].filter(fid => fid !== id);
   });
-  saveJSON(PLACED_KEY, placedFoods);
+  persistAll();
 
   renderFilterTags();
   renderFoodList();
   render();
 }
 
+/* ── Sidebar tabs ── */
+document.getElementById("tabRecipes").addEventListener("click", () => {
+  document.getElementById("tabRecipes").classList.add("active");
+  document.getElementById("tabInventory").classList.remove("active");
+  document.getElementById("recipesPanel").style.display = "";
+  document.getElementById("inventoryPanel").style.display = "none";
+});
+document.getElementById("tabInventory").addEventListener("click", () => {
+  document.getElementById("tabInventory").classList.add("active");
+  document.getElementById("tabRecipes").classList.remove("active");
+  document.getElementById("inventoryPanel").style.display = "";
+  document.getElementById("recipesPanel").style.display = "none";
+});
+
+/* ── Fridge inventory panel ── */
+function renderInventory() {
+  const list = document.getElementById("inventoryList");
+  list.innerHTML = "";
+  if (!inventory.length) {
+    list.innerHTML = '<div class="food-list-empty">Fridge is empty — add what you have on hand.</div>';
+    return;
+  }
+  [...inventory].sort((a, b) => a.name.localeCompare(b.name)).forEach(item => {
+    const row = document.createElement("div");
+    row.className = "inventory-item";
+    const qtyNum = Number(item.qty) || 0;
+    row.innerHTML = `
+      <span class="inventory-item-name">${item.name}</span>
+      <span class="inventory-item-qty ${qtyNum <= 0 ? 'zero' : ''}">${item.qty}${item.unit ? ' ' + item.unit : ''}</span>
+      <button class="inventory-item-del" title="Remove from fridge">✕</button>
+    `;
+    row.querySelector(".inventory-item-del").addEventListener("click", () => {
+      inventory = inventory.filter(i => i.id !== item.id);
+      persistAll();
+      renderInventory();
+      renderFoodList();
+      render();
+    });
+    list.appendChild(row);
+  });
+}
+
+document.getElementById("inventoryAddForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("invName").value.trim();
+  const qty = document.getElementById("invQty").value;
+  const unit = document.getElementById("invUnit").value.trim();
+  if (!name || qty === "") return;
+
+  const existing = findInventoryItem(name);
+  if (existing) {
+    existing.qty = Number(qty);
+    existing.unit = unit;
+  } else {
+    inventory.push({ id: Date.now(), name, qty: Number(qty), unit });
+  }
+  persistAll();
+  renderInventory();
+  renderFoodList();
+  render();
+  e.target.reset();
+  document.getElementById("invName").focus();
+});
+
 /* ── Init ── */
 render();
 renderFilterTags();
 renderFoodList();
+renderInventory();
+initRemoteSync();
 </script>
 </body>
 </html>
